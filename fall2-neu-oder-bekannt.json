@@ -1,0 +1,789 @@
+{
+  "project": "DIE ARTIKEL-AKTE",
+  "caseId": "fall2",
+  "caseTitle": "Neu oder bekannt?",
+  "contentVersion": 1,
+  "integrationInstructions": [
+    "Integrate this content into Fall 2: Neu oder bekannt?.",
+    "First inspect the existing project and adapt these data to its current schema; do not rebuild or redesign the interface.",
+    "Do not change the existing visual style, navigation, audio system, localization system, responsive layout or saved progress unless a small compatibility change is required.",
+    "German prompts and answer options must remain in German for every interface language.",
+    "Display hint1, hint2 and explanation in the currently selected interface language: de, en or ru.",
+    "Training is finite: 15 tasks, two staged hints, immediate explanation after answering, and an incorrectly answered task may repeat no more than once.",
+    "Leicht is finite: 12 tasks, no hints before answering, immediate feedback and explanation after answering.",
+    "Profi is finite: 15 tasks, no hints, and explanations are shown only in the final error review.",
+    "Do not invent, remove or add learning tasks, answers, hints or explanations.",
+    "After integration, test Fall 2 in DE, EN and RU using a local development server rather than opening index.html directly as a file."
+  ],
+  "modeConfig": {
+    "training": {
+      "taskCount": 15,
+      "hints": true,
+      "hintSteps": 2,
+      "feedback": "immediate",
+      "explanation": "after_each_answer",
+      "maxWrongRepeatPerTask": 1,
+      "timer": false
+    },
+    "leicht": {
+      "taskCount": 12,
+      "hints": false,
+      "feedback": "immediate",
+      "explanation": "after_each_answer",
+      "timer": false
+    },
+    "profi": {
+      "taskCount": 15,
+      "hints": false,
+      "feedback": "after_completion",
+      "explanation": "final_error_review",
+      "timer": false
+    }
+  },
+  "tasks": {
+    "training": [
+      {
+        "id": "fall2-training-01",
+        "target": "Auto",
+        "prompt": "Vor dem Haus steht ___ Auto.",
+        "options": ["ein", "das"],
+        "correctAnswer": "ein",
+        "grammarCase": "nominative",
+        "rule": "first_mention",
+        "hint1": {
+          "de": "Wird das Auto vorher schon erwähnt?",
+          "en": "Was the car mentioned before?",
+          "ru": "Машина уже упоминалась раньше?"
+        },
+        "hint2": {
+          "de": "Nein. Bei der ersten Nennung benutzt man den unbestimmten Artikel.",
+          "en": "No. Use the indefinite article when something is mentioned for the first time.",
+          "ru": "Нет. При первом упоминании используется неопределённый артикль."
+        },
+        "explanation": {
+          "de": "Es heißt: „Vor dem Haus steht ein Auto.“ Das Auto wird zum ersten Mal genannt.",
+          "en": "The correct sentence is: “Vor dem Haus steht ein Auto.” The car is mentioned for the first time.",
+          "ru": "Правильное предложение: «Vor dem Haus steht ein Auto». Машина упоминается впервые."
+        }
+      },
+      {
+        "id": "fall2-training-02",
+        "target": "Hund",
+        "prompt": "Im Garten spielt ein Hund. ___ Hund gehört unserem Nachbarn.",
+        "options": ["ein", "der"],
+        "correctAnswer": "der",
+        "grammarCase": "nominative",
+        "rule": "repeated_mention",
+        "hint1": {
+          "de": "Wurde der Hund im ersten Satz schon genannt?",
+          "en": "Was the dog already mentioned in the first sentence?",
+          "ru": "Собака уже упоминалась в первом предложении?"
+        },
+        "hint2": {
+          "de": "Ja. Nach der ersten Nennung benutzt man den bestimmten Artikel.",
+          "en": "Yes. After the first mention, use the definite article.",
+          "ru": "Да. После первого упоминания используется определённый артикль."
+        },
+        "explanation": {
+          "de": "Es heißt: „Der Hund gehört unserem Nachbarn.“ Der Hund wurde vorher schon genannt.",
+          "en": "The correct sentence is: “Der Hund gehört unserem Nachbarn.” The dog was already mentioned before.",
+          "ru": "Правильное предложение: «Der Hund gehört unserem Nachbarn». Собака уже упоминалась раньше."
+        }
+      },
+      {
+        "id": "fall2-training-03",
+        "target": "Frau",
+        "prompt": "An der Haltestelle wartet ___ Frau.",
+        "options": ["eine", "die"],
+        "correctAnswer": "eine",
+        "grammarCase": "nominative",
+        "rule": "first_mention",
+        "hint1": {
+          "de": "Wird die Frau zum ersten Mal genannt?",
+          "en": "Is the woman being mentioned for the first time?",
+          "ru": "Женщина упоминается впервые?"
+        },
+        "hint2": {
+          "de": "Bei einer neuen, noch unbekannten Person benutzt man den unbestimmten Artikel.",
+          "en": "Use the indefinite article for a new person who is not yet known.",
+          "ru": "Для нового, пока неизвестного человека используется неопределённый артикль."
+        },
+        "explanation": {
+          "de": "Es heißt: „An der Haltestelle wartet eine Frau.“ Wir wissen noch nicht, welche Frau gemeint ist.",
+          "en": "The correct sentence is: “An der Haltestelle wartet eine Frau.” We do not yet know which woman is meant.",
+          "ru": "Правильное предложение: «An der Haltestelle wartet eine Frau». Мы ещё не знаем, о какой именно женщине идёт речь."
+        }
+      },
+      {
+        "id": "fall2-training-04",
+        "target": "Paket",
+        "prompt": "Heute ist ein Paket gekommen. ___ Paket ist für dich.",
+        "options": ["ein", "das"],
+        "correctAnswer": "das",
+        "grammarCase": "nominative",
+        "rule": "repeated_mention",
+        "hint1": {
+          "de": "Wurde das Paket vorher schon genannt?",
+          "en": "Was the package already mentioned?",
+          "ru": "Посылка уже упоминалась?"
+        },
+        "hint2": {
+          "de": "Ja. Jetzt wissen wir, welches Paket gemeint ist.",
+          "en": "Yes. Now we know which package is meant.",
+          "ru": "Да. Теперь мы знаем, о какой именно посылке идёт речь."
+        },
+        "explanation": {
+          "de": "Es heißt: „Das Paket ist für dich.“ Das Paket wurde im ersten Satz eingeführt.",
+          "en": "The correct sentence is: “Das Paket ist für dich.” The package was introduced in the first sentence.",
+          "ru": "Правильное предложение: «Das Paket ist für dich». Посылка была представлена в первом предложении."
+        }
+      },
+      {
+        "id": "fall2-training-05",
+        "target": "Kollege",
+        "prompt": "Heute beginnt ___ Kollege aus Hamburg bei uns zu arbeiten.",
+        "options": ["ein", "der"],
+        "correctAnswer": "ein",
+        "grammarCase": "nominative",
+        "rule": "first_mention",
+        "hint1": {
+          "de": "Kennen wir diesen Kollegen schon?",
+          "en": "Do we already know this colleague?",
+          "ru": "Мы уже знаем этого коллегу?"
+        },
+        "hint2": {
+          "de": "Die Person wird zum ersten Mal vorgestellt.",
+          "en": "The person is being introduced for the first time.",
+          "ru": "Этот человек представляется впервые."
+        },
+        "explanation": {
+          "de": "Es heißt: „Heute beginnt ein Kollege aus Hamburg bei uns zu arbeiten.“ Der Kollege ist eine neue Information.",
+          "en": "The correct sentence is: “Heute beginnt ein Kollege aus Hamburg bei uns zu arbeiten.” The colleague is new information.",
+          "ru": "Правильное предложение: «Heute beginnt ein Kollege aus Hamburg bei uns zu arbeiten». Этот коллега является новой информацией."
+        }
+      },
+      {
+        "id": "fall2-training-06",
+        "target": "Chefin",
+        "prompt": "Wir warten auf unsere Chefin. ___ Chefin ist noch in einer Besprechung.",
+        "options": ["eine", "die"],
+        "correctAnswer": "die",
+        "grammarCase": "nominative",
+        "rule": "known_reference",
+        "hint1": {
+          "de": "Wissen wir, welche Chefin gemeint ist?",
+          "en": "Do we know which boss is meant?",
+          "ru": "Мы знаем, о какой начальнице идёт речь?"
+        },
+        "hint2": {
+          "de": "Ja. Im ersten Satz steht bereits „unsere Chefin“.",
+          "en": "Yes. The first sentence already says “our boss”.",
+          "ru": "Да. В первом предложении уже сказано «наша начальница»."
+        },
+        "explanation": {
+          "de": "Es heißt: „Die Chefin ist noch in einer Besprechung.“ Beide Sätze beziehen sich auf dieselbe bekannte Person.",
+          "en": "The correct sentence is: “Die Chefin ist noch in einer Besprechung.” Both sentences refer to the same known person.",
+          "ru": "Правильное предложение: «Die Chefin ist noch in einer Besprechung». Оба предложения относятся к одной и той же известной собеседникам женщине."
+        }
+      },
+      {
+        "id": "fall2-training-07",
+        "target": "Sonne",
+        "prompt": "___ Sonne scheint heute besonders hell.",
+        "options": ["eine", "die"],
+        "correctAnswer": "die",
+        "grammarCase": "nominative",
+        "rule": "unique_reference",
+        "hint1": {
+          "de": "Gibt es in unserer Welt nur eine Sonne?",
+          "en": "Is there only one sun in our world?",
+          "ru": "В нашем мире только одно солнце?"
+        },
+        "hint2": {
+          "de": "Bei etwas Einzigartigem benutzt man den bestimmten Artikel.",
+          "en": "Use the definite article for something unique.",
+          "ru": "С уникальными объектами используется определённый артикль."
+        },
+        "explanation": {
+          "de": "Es heißt: „Die Sonne scheint heute besonders hell.“ Die Sonne ist einzigartig.",
+          "en": "The correct sentence is: “Die Sonne scheint heute besonders hell.” The sun is unique.",
+          "ru": "Правильное предложение: «Die Sonne scheint heute besonders hell». Солнце является уникальным объектом."
+        }
+      },
+      {
+        "id": "fall2-training-08",
+        "target": "Wohnung",
+        "prompt": "In diesem Haus sind zehn Wohnungen. ___ Wohnung ist noch frei.",
+        "options": ["eine", "die"],
+        "correctAnswer": "eine",
+        "grammarCase": "nominative",
+        "rule": "one_of_many",
+        "hint1": {
+          "de": "Wissen wir genau, welche Wohnung frei ist?",
+          "en": "Do we know exactly which apartment is available?",
+          "ru": "Мы точно знаем, какая именно квартира свободна?"
+        },
+        "hint2": {
+          "de": "Nein. Gemeint ist eine von mehreren Wohnungen.",
+          "en": "No. It is one of several apartments.",
+          "ru": "Нет. Речь идёт об одной из нескольких квартир."
+        },
+        "explanation": {
+          "de": "Es heißt: „Eine Wohnung ist noch frei.“ Es ist nicht bekannt, welche der zehn Wohnungen gemeint ist.",
+          "en": "The correct sentence is: “Eine Wohnung ist noch frei.” We do not know which of the ten apartments is meant.",
+          "ru": "Правильное предложение: «Eine Wohnung ist noch frei». Мы не знаем, какая именно из десяти квартир имеется в виду."
+        }
+      },
+      {
+        "id": "fall2-training-09",
+        "target": "Bus",
+        "prompt": "Wir warten auf den Bus nach Berlin. ___ Bus kommt in fünf Minuten.",
+        "options": ["ein", "der"],
+        "correctAnswer": "der",
+        "grammarCase": "nominative",
+        "rule": "specified_prior",
+        "hint1": {
+          "de": "Wissen wir, welcher Bus gemeint ist?",
+          "en": "Do we know which bus is meant?",
+          "ru": "Мы знаем, о каком именно автобусе идёт речь?"
+        },
+        "hint2": {
+          "de": "Ja. Es ist der Bus nach Berlin.",
+          "en": "Yes. It is the bus to Berlin.",
+          "ru": "Да. Это автобус до Берлина."
+        },
+        "explanation": {
+          "de": "Es heißt: „Der Bus kommt in fünf Minuten.“ Der Bus wurde bereits genau bestimmt.",
+          "en": "The correct sentence is: “Der Bus kommt in fünf Minuten.” The bus has already been clearly identified.",
+          "ru": "Правильное предложение: «Der Bus kommt in fünf Minuten». Ранее уже было точно указано, о каком автобусе идёт речь."
+        }
+      },
+      {
+        "id": "fall2-training-10",
+        "target": "Problem",
+        "prompt": "___ Problem ist gestern aufgetreten.",
+        "options": ["ein", "das"],
+        "correctAnswer": "ein",
+        "grammarCase": "nominative",
+        "rule": "first_mention",
+        "hint1": {
+          "de": "Wurde das Problem vorher schon erklärt oder genannt?",
+          "en": "Was the problem already explained or mentioned?",
+          "ru": "Проблему уже объясняли или упоминали?"
+        },
+        "hint2": {
+          "de": "Nein. Das Problem ist eine neue Information.",
+          "en": "No. The problem is new information.",
+          "ru": "Нет. Проблема является новой информацией."
+        },
+        "explanation": {
+          "de": "Es heißt: „Ein Problem ist gestern aufgetreten.“ Das Problem wird zum ersten Mal genannt.",
+          "en": "The correct sentence is: “Ein Problem ist gestern aufgetreten.” The problem is mentioned for the first time.",
+          "ru": "Правильное предложение: «Ein Problem ist gestern aufgetreten». Проблема упоминается впервые."
+        }
+      },
+      {
+        "id": "fall2-training-11",
+        "target": "Drucker",
+        "prompt": "___ Drucker neben dem Fenster ist kaputt.",
+        "options": ["ein", "der"],
+        "correctAnswer": "der",
+        "grammarCase": "nominative",
+        "rule": "specified_modifier",
+        "hint1": {
+          "de": "Welche Information zeigt genau, welcher Drucker gemeint ist?",
+          "en": "Which information tells us exactly which printer is meant?",
+          "ru": "Какая информация точно указывает, о каком принтере идёт речь?"
+        },
+        "hint2": {
+          "de": "Die Ergänzung „neben dem Fenster“ macht den Drucker eindeutig.",
+          "en": "The phrase “next to the window” makes the printer specific.",
+          "ru": "Уточнение «рядом с окном» точно определяет нужный принтер."
+        },
+        "explanation": {
+          "de": "Es heißt: „Der Drucker neben dem Fenster ist kaputt.“ Die zusätzliche Information zeigt, welcher Drucker gemeint ist.",
+          "en": "The correct sentence is: “Der Drucker neben dem Fenster ist kaputt.” The additional information identifies the printer.",
+          "ru": "Правильное предложение: «Der Drucker neben dem Fenster ist kaputt». Дополнительная информация точно указывает, какой принтер имеется в виду."
+        }
+      },
+      {
+        "id": "fall2-training-12",
+        "target": "Restaurant",
+        "prompt": "In dieser Straße gibt es viele Restaurants. ___ Restaurant ist bis Mitternacht geöffnet.",
+        "options": ["ein", "das"],
+        "correctAnswer": "ein",
+        "grammarCase": "nominative",
+        "rule": "one_of_many",
+        "hint1": {
+          "de": "Wissen wir, welches Restaurant geöffnet ist?",
+          "en": "Do we know which restaurant is open?",
+          "ru": "Мы знаем, какой именно ресторан открыт?"
+        },
+        "hint2": {
+          "de": "Nein. Es ist eines von mehreren Restaurants.",
+          "en": "No. It is one of several restaurants.",
+          "ru": "Нет. Это один из нескольких ресторанов."
+        },
+        "explanation": {
+          "de": "Es heißt: „Ein Restaurant ist bis Mitternacht geöffnet.“ Ein bestimmtes Restaurant wurde noch nicht identifiziert.",
+          "en": "The correct sentence is: “Ein Restaurant ist bis Mitternacht geöffnet.” A particular restaurant has not yet been identified.",
+          "ru": "Правильное предложение: «Ein Restaurant ist bis Mitternacht geöffnet». Пока не указано, о каком именно ресторане идёт речь."
+        }
+      },
+      {
+        "id": "fall2-training-13",
+        "target": "Termin",
+        "prompt": "Wir haben gestern über einen Termin gesprochen. ___ Termin ist morgen.",
+        "options": ["ein", "der"],
+        "correctAnswer": "der",
+        "grammarCase": "nominative",
+        "rule": "repeated_mention",
+        "hint1": {
+          "de": "Wurde der Termin schon erwähnt?",
+          "en": "Was the appointment already mentioned?",
+          "ru": "Встреча уже упоминалась?"
+        },
+        "hint2": {
+          "de": "Ja. Beide Sätze beziehen sich auf denselben Termin.",
+          "en": "Yes. Both sentences refer to the same appointment.",
+          "ru": "Да. Оба предложения относятся к одной и той же встрече."
+        },
+        "explanation": {
+          "de": "Es heißt: „Der Termin ist morgen.“ Der Termin wurde im ersten Satz bereits genannt.",
+          "en": "The correct sentence is: “Der Termin ist morgen.” The appointment was already mentioned in the first sentence.",
+          "ru": "Правильное предложение: «Der Termin ist morgen». Встреча уже упоминалась в первом предложении."
+        }
+      },
+      {
+        "id": "fall2-training-14",
+        "target": "Idee",
+        "prompt": "Während des Gesprächs hat Anna plötzlich ___ Idee.",
+        "options": ["eine", "die"],
+        "correctAnswer": "eine",
+        "grammarCase": "accusative",
+        "rule": "first_mention",
+        "hint1": {
+          "de": "Wurde diese Idee vorher schon genannt?",
+          "en": "Was this idea already mentioned?",
+          "ru": "Эта идея уже упоминалась?"
+        },
+        "hint2": {
+          "de": "Nein. Die Idee erscheint zum ersten Mal im Gespräch.",
+          "en": "No. The idea appears for the first time in the conversation.",
+          "ru": "Нет. Идея впервые появляется в разговоре."
+        },
+        "explanation": {
+          "de": "Es heißt: „Anna hat plötzlich eine Idee.“ Die Idee ist eine neue Information.",
+          "en": "The correct sentence is: “Anna hat plötzlich eine Idee.” The idea is new information.",
+          "ru": "Правильное предложение: «Anna hat plötzlich eine Idee». Идея является новой информацией."
+        }
+      },
+      {
+        "id": "fall2-training-15",
+        "target": "Schlüssel",
+        "prompt": "Auf dem Tisch liegen mehrere Schlüssel. ___ Schlüssel mit dem roten Anhänger gehört mir.",
+        "options": ["ein", "der"],
+        "correctAnswer": "der",
+        "grammarCase": "nominative",
+        "rule": "specified_modifier",
+        "hint1": {
+          "de": "Welche Information zeigt genau, welcher Schlüssel gemeint ist?",
+          "en": "Which information tells us exactly which key is meant?",
+          "ru": "Какая информация точно указывает, о каком ключе идёт речь?"
+        },
+        "hint2": {
+          "de": "Der rote Anhänger macht den Schlüssel eindeutig.",
+          "en": "The red key tag makes the key specific.",
+          "ru": "Красный брелок точно определяет нужный ключ."
+        },
+        "explanation": {
+          "de": "Es heißt: „Der Schlüssel mit dem roten Anhänger gehört mir.“ Die zusätzliche Information identifiziert einen bestimmten Schlüssel.",
+          "en": "The correct sentence is: “Der Schlüssel mit dem roten Anhänger gehört mir.” The additional information identifies a specific key.",
+          "ru": "Правильное предложение: «Der Schlüssel mit dem roten Anhänger gehört mir». Дополнительная информация указывает на конкретный ключ."
+        }
+      }
+    ],
+    "leicht": [
+      {
+        "id": "fall2-leicht-01",
+        "target": "Buch",
+        "prompt": "Gestern habe ich ein Buch gekauft. Heute lese ich ___ Buch weiter.",
+        "options": ["ein", "das"],
+        "correctAnswer": "das",
+        "grammarCase": "accusative",
+        "rule": "repeated_mention",
+        "explanation": {
+          "de": "Es heißt: „Heute lese ich das Buch weiter.“ Das Buch wurde im ersten Satz bereits genannt.",
+          "en": "The correct sentence is: “Heute lese ich das Buch weiter.” The book was already mentioned in the first sentence.",
+          "ru": "Правильное предложение: «Heute lese ich das Buch weiter». Книга уже упоминалась в первом предложении."
+        }
+      },
+      {
+        "id": "fall2-leicht-02",
+        "target": "Film",
+        "prompt": "Lena hat mir einen Film empfohlen. Heute sehe ich ___ Film.",
+        "options": ["einen", "den"],
+        "correctAnswer": "den",
+        "grammarCase": "accusative",
+        "rule": "repeated_mention",
+        "explanation": {
+          "de": "Es heißt: „Heute sehe ich den Film.“ Wir wissen bereits, welcher Film gemeint ist. Der bestimmte Artikel steht hier im Akkusativ.",
+          "en": "The correct sentence is: “Heute sehe ich den Film.” We already know which film is meant. The definite article is in the accusative case.",
+          "ru": "Правильное предложение: «Heute sehe ich den Film». Мы уже знаем, о каком фильме идёт речь. Определённый артикль стоит в винительном падеже."
+        }
+      },
+      {
+        "id": "fall2-leicht-03",
+        "target": "Lampe",
+        "prompt": "Für das Schlafzimmer brauchen wir ___ Lampe.",
+        "options": ["eine", "die"],
+        "correctAnswer": "eine",
+        "grammarCase": "accusative",
+        "rule": "first_mention",
+        "explanation": {
+          "de": "Es heißt: „Wir brauchen eine Lampe.“ Eine bestimmte Lampe wurde noch nicht ausgewählt oder genannt.",
+          "en": "The correct sentence is: “Wir brauchen eine Lampe.” A specific lamp has not yet been selected or mentioned.",
+          "ru": "Правильное предложение: «Wir brauchen eine Lampe». Конкретную лампу ещё не выбрали и не называли."
+        }
+      },
+      {
+        "id": "fall2-leicht-04",
+        "target": "Computer",
+        "prompt": "Auf dem Tisch stehen zwei Computer. ___ Computer links gehört mir.",
+        "options": ["ein", "der"],
+        "correctAnswer": "der",
+        "grammarCase": "nominative",
+        "rule": "specified_modifier",
+        "explanation": {
+          "de": "Es heißt: „Der Computer links gehört mir.“ Die Information „links“ zeigt genau, welcher Computer gemeint ist.",
+          "en": "The correct sentence is: “Der Computer links gehört mir.” The word “links” shows exactly which computer is meant.",
+          "ru": "Правильное предложение: «Der Computer links gehört mir». Слово «слева» точно указывает, о каком компьютере идёт речь."
+        }
+      },
+      {
+        "id": "fall2-leicht-05",
+        "target": "Nachricht",
+        "prompt": "Heute habe ich ___ Nachricht von Paul bekommen.",
+        "options": ["eine", "die"],
+        "correctAnswer": "eine",
+        "grammarCase": "accusative",
+        "rule": "first_mention",
+        "explanation": {
+          "de": "Es heißt: „Ich habe eine Nachricht von Paul bekommen.“ Die Nachricht wird zum ersten Mal genannt.",
+          "en": "The correct sentence is: “Ich habe eine Nachricht von Paul bekommen.” The message is mentioned for the first time.",
+          "ru": "Правильное предложение: «Ich habe eine Nachricht von Paul bekommen». Сообщение упоминается впервые."
+        }
+      },
+      {
+        "id": "fall2-leicht-06",
+        "target": "Fahrrad",
+        "prompt": "Vor dem Haus steht ein Fahrrad. Niemand benutzt ___ Fahrrad.",
+        "options": ["ein", "das"],
+        "correctAnswer": "das",
+        "grammarCase": "accusative",
+        "rule": "repeated_mention",
+        "explanation": {
+          "de": "Es heißt: „Niemand benutzt das Fahrrad.“ Das Fahrrad wurde im ersten Satz bereits genannt.",
+          "en": "The correct sentence is: “Niemand benutzt das Fahrrad.” The bicycle was already mentioned in the first sentence.",
+          "ru": "Правильное предложение: «Niemand benutzt das Fahrrad». Велосипед уже упоминался в первом предложении."
+        }
+      },
+      {
+        "id": "fall2-leicht-07",
+        "target": "Verkäufer",
+        "prompt": "Im Laden arbeiten mehrere Verkäufer. ___ Verkäufer hilft mir bei der Auswahl.",
+        "options": ["ein", "der"],
+        "correctAnswer": "ein",
+        "grammarCase": "nominative",
+        "rule": "one_of_many",
+        "explanation": {
+          "de": "Es heißt: „Ein Verkäufer hilft mir.“ Wir wissen nicht, welcher der Verkäufer gemeint ist.",
+          "en": "The correct sentence is: “Ein Verkäufer hilft mir.” We do not know which of the salespeople is meant.",
+          "ru": "Правильное предложение: «Ein Verkäufer hilft mir». Мы не знаем, о каком именно продавце идёт речь."
+        }
+      },
+      {
+        "id": "fall2-leicht-08",
+        "target": "Apotheke",
+        "prompt": "In unserem Viertel gibt es drei Apotheken. ___ Apotheke an der Ecke ist noch geöffnet.",
+        "options": ["eine", "die"],
+        "correctAnswer": "die",
+        "grammarCase": "nominative",
+        "rule": "specified_modifier",
+        "explanation": {
+          "de": "Es heißt: „Die Apotheke an der Ecke ist noch geöffnet.“ Die Ergänzung „an der Ecke“ identifiziert eine bestimmte Apotheke.",
+          "en": "The correct sentence is: “Die Apotheke an der Ecke ist noch geöffnet.” The phrase “an der Ecke” identifies a specific pharmacy.",
+          "ru": "Правильное предложение: «Die Apotheke an der Ecke ist noch geöffnet». Уточнение «на углу» указывает на конкретную аптеку."
+        }
+      },
+      {
+        "id": "fall2-leicht-09",
+        "target": "Jacke",
+        "prompt": "Im Schrank hängen viele Jacken. Ich nehme ___ Jacke.",
+        "options": ["eine", "die"],
+        "correctAnswer": "eine",
+        "grammarCase": "accusative",
+        "rule": "one_of_many",
+        "explanation": {
+          "de": "Es heißt: „Ich nehme eine Jacke.“ Es wurde nicht gesagt, welche Jacke gemeint ist.",
+          "en": "The correct sentence is: “Ich nehme eine Jacke.” It has not been said which jacket is meant.",
+          "ru": "Правильное предложение: «Ich nehme eine Jacke». Не было сказано, какая именно куртка имеется в виду."
+        }
+      },
+      {
+        "id": "fall2-leicht-10",
+        "target": "Hotel",
+        "prompt": "In dieser Stadt gibt es viele Hotels. ___ Hotel am Bahnhof ist sehr teuer.",
+        "options": ["ein", "das"],
+        "correctAnswer": "das",
+        "grammarCase": "nominative",
+        "rule": "specified_modifier",
+        "explanation": {
+          "de": "Es heißt: „Das Hotel am Bahnhof ist sehr teuer.“ Die Ergänzung „am Bahnhof“ zeigt, welches Hotel gemeint ist.",
+          "en": "The correct sentence is: “Das Hotel am Bahnhof ist sehr teuer.” The phrase “am Bahnhof” shows which hotel is meant.",
+          "ru": "Правильное предложение: «Das Hotel am Bahnhof ist sehr teuer». Уточнение «у вокзала» показывает, о каком отеле идёт речь."
+        }
+      },
+      {
+        "id": "fall2-leicht-11",
+        "target": "Datei",
+        "prompt": "Im Anhang findest du ___ Datei. Sie enthält weitere Informationen.",
+        "options": ["eine", "die"],
+        "correctAnswer": "eine",
+        "grammarCase": "accusative",
+        "rule": "first_mention",
+        "explanation": {
+          "de": "Es heißt: „Im Anhang findest du eine Datei.“ Die Datei wird zum ersten Mal erwähnt.",
+          "en": "The correct sentence is: “Im Anhang findest du eine Datei.” The file is mentioned for the first time.",
+          "ru": "Правильное предложение: «Im Anhang findest du eine Datei». Файл упоминается впервые."
+        }
+      },
+      {
+        "id": "fall2-leicht-12",
+        "target": "Brief",
+        "prompt": "Heute kam ein Brief von der Bank. Ich habe ___ Brief noch nicht geöffnet.",
+        "options": ["einen", "den"],
+        "correctAnswer": "den",
+        "grammarCase": "accusative",
+        "rule": "repeated_mention",
+        "explanation": {
+          "de": "Es heißt: „Ich habe den Brief noch nicht geöffnet.“ Der Brief wurde im ersten Satz bereits genannt. Der bestimmte Artikel steht im Akkusativ.",
+          "en": "The correct sentence is: “Ich habe den Brief noch nicht geöffnet.” The letter was already mentioned in the first sentence. The definite article is in the accusative case.",
+          "ru": "Правильное предложение: «Ich habe den Brief noch nicht geöffnet». Письмо уже упоминалось в первом предложении. Определённый артикль стоит в винительном падеже."
+        }
+      }
+    ],
+    "profi": [
+      {
+        "id": "fall2-profi-01",
+        "target": "Vertrag",
+        "prompt": "Der Vermieter hat mir gestern einen Vertrag geschickt. Ich muss ___ Vertrag bis Freitag unterschreiben.",
+        "options": ["einen", "den"],
+        "correctAnswer": "den",
+        "grammarCase": "accusative",
+        "rule": "repeated_mention",
+        "explanation": {
+          "de": "Es heißt: „Ich muss den Vertrag unterschreiben.“ Der Vertrag wurde bereits genannt und ist deshalb bestimmt. Nach „unterschreiben“ steht er im Akkusativ.",
+          "en": "The correct sentence is: “Ich muss den Vertrag unterschreiben.” The contract was already mentioned, so it is definite. After “unterschreiben”, it is in the accusative case.",
+          "ru": "Правильное предложение: «Ich muss den Vertrag unterschreiben». Договор уже упоминался, поэтому используется определённый артикль. После «unterschreiben» он стоит в винительном падеже."
+        }
+      },
+      {
+        "id": "fall2-profi-02",
+        "target": "Tür",
+        "prompt": "Es zieht hier. Kannst du bitte ___ Tür schließen?",
+        "options": ["eine", "die"],
+        "correctAnswer": "die",
+        "grammarCase": "accusative",
+        "rule": "shared_context",
+        "explanation": {
+          "de": "Es heißt: „Kannst du bitte die Tür schließen?“ In dieser Situation wissen beide Personen, welche Tür gemeint ist.",
+          "en": "The correct sentence is: “Kannst du bitte die Tür schließen?” In this situation, both people know which door is meant.",
+          "ru": "Правильное предложение: «Kannst du bitte die Tür schließen?». В этой ситуации оба собеседника понимают, о какой двери идёт речь."
+        }
+      },
+      {
+        "id": "fall2-profi-03",
+        "target": "Gebäude",
+        "prompt": "Gegenüber steht nur ein Gebäude. ___ Gebäude gehört der Universität.",
+        "options": ["ein", "das"],
+        "correctAnswer": "das",
+        "grammarCase": "nominative",
+        "rule": "repeated_mention",
+        "explanation": {
+          "de": "Es heißt: „Das Gebäude gehört der Universität.“ Das Gebäude wurde im ersten Satz bereits genannt.",
+          "en": "The correct sentence is: “Das Gebäude gehört der Universität.” The building was already mentioned in the first sentence.",
+          "ru": "Правильное предложение: «Das Gebäude gehört der Universität». Здание уже упоминалось в первом предложении."
+        }
+      },
+      {
+        "id": "fall2-profi-04",
+        "target": "Techniker",
+        "prompt": "Die Maschine ist kaputt. Wir brauchen ___ Techniker für die Reparatur.",
+        "options": ["einen", "den"],
+        "correctAnswer": "einen",
+        "grammarCase": "accusative",
+        "rule": "first_mention",
+        "explanation": {
+          "de": "Es heißt: „Wir brauchen einen Techniker.“ Es wurde noch kein bestimmter Techniker ausgewählt. Der unbestimmte Artikel steht im Akkusativ.",
+          "en": "The correct sentence is: “Wir brauchen einen Techniker.” No specific technician has been selected yet. The indefinite article is in the accusative case.",
+          "ru": "Правильное предложение: «Wir brauchen einen Techniker». Конкретного техника ещё не выбрали. Неопределённый артикль стоит в винительном падеже."
+        }
+      },
+      {
+        "id": "fall2-profi-05",
+        "target": "Projekt",
+        "prompt": "Wir arbeiten seit Januar an einem Projekt. Mit ___ Projekt wollen wir den Energieverbrauch senken.",
+        "options": ["einem", "dem"],
+        "correctAnswer": "dem",
+        "grammarCase": "dative",
+        "rule": "repeated_mention",
+        "explanation": {
+          "de": "Es heißt: „Mit dem Projekt wollen wir den Energieverbrauch senken.“ Das Projekt wurde bereits genannt. Nach „mit“ steht der Artikel im Dativ.",
+          "en": "The correct sentence is: “Mit dem Projekt wollen wir den Energieverbrauch senken.” The project was already mentioned. After “mit”, the article is in the dative case.",
+          "ru": "Правильное предложение: «Mit dem Projekt wollen wir den Energieverbrauch senken». Проект уже упоминался. После «mit» артикль стоит в дательном падеже."
+        }
+      },
+      {
+        "id": "fall2-profi-06",
+        "target": "Kandidatin",
+        "prompt": "Drei Kandidatinnen warten vor dem Büro. ___ Kandidatin kommt aus Wien.",
+        "options": ["eine", "die"],
+        "correctAnswer": "eine",
+        "grammarCase": "nominative",
+        "rule": "one_of_many",
+        "explanation": {
+          "de": "Es heißt: „Eine Kandidatin kommt aus Wien.“ Wir wissen nicht, welche der drei Kandidatinnen gemeint ist.",
+          "en": "The correct sentence is: “Eine Kandidatin kommt aus Wien.” We do not know which of the three candidates is meant.",
+          "ru": "Правильное предложение: «Eine Kandidatin kommt aus Wien». Мы не знаем, о какой из трёх кандидаток идёт речь."
+        }
+      },
+      {
+        "id": "fall2-profi-07",
+        "target": "Zug",
+        "prompt": "Unser Zug fährt um 18:05 Uhr. Wir dürfen ___ Zug nicht verpassen.",
+        "options": ["einen", "den"],
+        "correctAnswer": "den",
+        "grammarCase": "accusative",
+        "rule": "known_reference",
+        "explanation": {
+          "de": "Es heißt: „Wir dürfen den Zug nicht verpassen.“ Durch „unser Zug“ ist bereits klar, welcher Zug gemeint ist. Der Artikel steht im Akkusativ.",
+          "en": "The correct sentence is: “Wir dürfen den Zug nicht verpassen.” The phrase “unser Zug” already makes it clear which train is meant. The article is in the accusative case.",
+          "ru": "Правильное предложение: «Wir dürfen den Zug nicht verpassen». Выражение «unser Zug» уже указывает, о каком поезде идёт речь. Артикль стоит в винительном падеже."
+        }
+      },
+      {
+        "id": "fall2-profi-08",
+        "target": "Geschenk",
+        "prompt": "Auf dem Tisch liegt ___ Geschenk für dich.",
+        "options": ["ein", "das"],
+        "correctAnswer": "ein",
+        "grammarCase": "nominative",
+        "rule": "first_mention",
+        "explanation": {
+          "de": "Es heißt: „Auf dem Tisch liegt ein Geschenk für dich.“ Das Geschenk wird zum ersten Mal genannt.",
+          "en": "The correct sentence is: “Auf dem Tisch liegt ein Geschenk für dich.” The gift is mentioned for the first time.",
+          "ru": "Правильное предложение: «Auf dem Tisch liegt ein Geschenk für dich». Подарок упоминается впервые."
+        }
+      },
+      {
+        "id": "fall2-profi-09",
+        "target": "Bildschirm",
+        "prompt": "Im Kontrollraum stehen vier Bildschirme. Bitte schalte ___ Bildschirm rechts aus.",
+        "options": ["einen", "den"],
+        "correctAnswer": "den",
+        "grammarCase": "accusative",
+        "rule": "specified_modifier",
+        "explanation": {
+          "de": "Es heißt: „Bitte schalte den Bildschirm rechts aus.“ Die Information „rechts“ identifiziert einen bestimmten Bildschirm. Der Artikel steht im Akkusativ.",
+          "en": "The correct sentence is: “Bitte schalte den Bildschirm rechts aus.” The word “rechts” identifies a specific screen. The article is in the accusative case.",
+          "ru": "Правильное предложение: «Bitte schalte den Bildschirm rechts aus». Слово «справа» указывает на конкретный экран. Артикль стоит в винительном падеже."
+        }
+      },
+      {
+        "id": "fall2-profi-10",
+        "target": "E-Mail",
+        "prompt": "Heute Morgen habe ich ___ E-Mail von einer unbekannten Adresse erhalten.",
+        "options": ["eine", "die"],
+        "correctAnswer": "eine",
+        "grammarCase": "accusative",
+        "rule": "first_mention",
+        "explanation": {
+          "de": "Es heißt: „Ich habe eine E-Mail erhalten.“ Die E-Mail wird zum ersten Mal erwähnt.",
+          "en": "The correct sentence is: “Ich habe eine E-Mail erhalten.” The email is mentioned for the first time.",
+          "ru": "Правильное предложение: «Ich habe eine E-Mail erhalten». Электронное письмо упоминается впервые."
+        }
+      },
+      {
+        "id": "fall2-profi-11",
+        "target": "Bericht",
+        "prompt": "Wir haben gestern über einen Bericht gesprochen. In ___ Bericht fehlen wichtige Zahlen.",
+        "options": ["einem", "dem"],
+        "correctAnswer": "dem",
+        "grammarCase": "dative",
+        "rule": "repeated_mention",
+        "explanation": {
+          "de": "Es heißt: „In dem Bericht fehlen wichtige Zahlen.“ Der Bericht wurde bereits genannt. Nach „in“ steht hier der Dativ.",
+          "en": "The correct sentence is: “In dem Bericht fehlen wichtige Zahlen.” The report was already mentioned. Here, “in” takes the dative case.",
+          "ru": "Правильное предложение: «In dem Bericht fehlen wichtige Zahlen». Отчёт уже упоминался. В данном случае после «in» используется дательный падеж."
+        }
+      },
+      {
+        "id": "fall2-profi-12",
+        "target": "Gerät",
+        "prompt": "Im Labor stehen mehrere Geräte. Die Technikerin arbeitet gerade mit ___ Gerät.",
+        "options": ["einem", "dem"],
+        "correctAnswer": "einem",
+        "grammarCase": "dative",
+        "rule": "one_of_many",
+        "explanation": {
+          "de": "Es heißt: „Die Technikerin arbeitet mit einem Gerät.“ Wir wissen nicht, welches der Geräte sie benutzt. Nach „mit“ steht der Dativ.",
+          "en": "The correct sentence is: “Die Technikerin arbeitet mit einem Gerät.” We do not know which of the devices she is using. After “mit”, the article is in the dative case.",
+          "ru": "Правильное предложение: «Die Technikerin arbeitet mit einem Gerät». Мы не знаем, какое именно устройство она использует. После «mit» артикль стоит в дательном падеже."
+        }
+      },
+      {
+        "id": "fall2-profi-13",
+        "target": "Eingang",
+        "prompt": "Das Museum hat nur einen Eingang. Wir treffen uns vor ___ Eingang.",
+        "options": ["einem", "dem"],
+        "correctAnswer": "dem",
+        "grammarCase": "dative",
+        "rule": "repeated_mention",
+        "explanation": {
+          "de": "Es heißt: „Wir treffen uns vor dem Eingang.“ Der Eingang wurde bereits genannt und ist eindeutig. Nach „vor“ steht hier der Dativ.",
+          "en": "The correct sentence is: “Wir treffen uns vor dem Eingang.” The entrance was already mentioned and is unambiguous. Here, “vor” takes the dative case.",
+          "ru": "Правильное предложение: «Wir treffen uns vor dem Eingang». Вход уже упоминался, и понятно, о каком входе идёт речь. В данном случае после «vor» используется дательный падеж."
+        }
+      },
+      {
+        "id": "fall2-profi-14",
+        "target": "Lösung",
+        "prompt": "Du hast gestern eine Lösung vorgeschlagen. ___ Lösung funktioniert tatsächlich.",
+        "options": ["eine", "die"],
+        "correctAnswer": "die",
+        "grammarCase": "nominative",
+        "rule": "repeated_mention",
+        "explanation": {
+          "de": "Es heißt: „Die Lösung funktioniert tatsächlich.“ Die Lösung wurde im ersten Satz bereits genannt.",
+          "en": "The correct sentence is: “Die Lösung funktioniert tatsächlich.” The solution was already mentioned in the first sentence.",
+          "ru": "Правильное предложение: «Die Lösung funktioniert tatsächlich». Решение уже упоминалось в первом предложении."
+        }
+      },
+      {
+        "id": "fall2-profi-15",
+        "target": "Mitarbeiter",
+        "prompt": "Die Firma sucht Unterstützung. Morgen spreche ich mit ___ Mitarbeiter aus der IT-Abteilung.",
+        "options": ["einem", "dem"],
+        "correctAnswer": "einem",
+        "grammarCase": "dative",
+        "rule": "one_of_many",
+        "explanation": {
+          "de": "Es heißt: „Ich spreche mit einem Mitarbeiter aus der IT-Abteilung.“ Es wurde keine bestimmte Person genannt. Nach „mit“ steht der Dativ.",
+          "en": "The correct sentence is: “Ich spreche mit einem Mitarbeiter aus der IT-Abteilung.” No specific person was mentioned. After “mit”, the article is in the dative case.",
+          "ru": "Правильное предложение: «Ich spreche mit einem Mitarbeiter aus der IT-Abteilung». Конкретный сотрудник не был назван. После «mit» артикль стоит в дательном падеже."
+        }
+      }
+    ]
+  }
+}

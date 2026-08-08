@@ -1,0 +1,315 @@
+{
+  "project": "DIE ARTIKEL-AKTE",
+  "caseId": "fall3",
+  "caseTitle": "Der letzte Beweis",
+  "packageScope": "leicht_only",
+  "contentVersion": 1,
+  "zeroArticleDisplay": "Ø",
+  "integrationInstructions": [
+    "Integrate these tasks only into Fall 3, mode Leicht.",
+    "Replace the temporary Training fallback for Fall 3 Leicht with this dedicated array.",
+    "Preserve the existing code-wheel mechanic, progress, clues, localization, audio and saved state.",
+    "German prompts and options must remain unchanged for every interface language.",
+    "Leicht is finite: exactly 15 tasks, no hint before answering, immediate feedback, and an explanation may be shown after an error.",
+    "Do not copy these tasks into Training or Profi and do not mix them with development fixtures."
+  ],
+  "modeConfig": {
+    "leicht": {
+      "taskCount": 15,
+      "hints": false,
+      "feedback": "immediate",
+      "explanation": "after_wrong_answer",
+      "timer": false,
+      "lives": false
+    }
+  },
+  "tasks": {
+    "leicht": [
+      {
+        "id": "fall3-leicht-01",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Ingenieurin",
+        "prompt": "Mia arbeitet seit drei Jahren als ___ Ingenieurin.",
+        "options": ["Ø", "eine", "die"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "nominative",
+        "rule": "profession_after_als",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "Es heißt: „Mia arbeitet als Ingenieurin.“ Nach „als“ steht eine neutrale Berufsbezeichnung ohne Artikel.",
+          "en": "The correct form is “Mia arbeitet als Ingenieurin.” A neutral profession name takes no article after “als”.",
+          "ru": "Правильно: «Mia arbeitet als Ingenieurin». После «als» нейтральное название профессии употребляется без артикля."
+        }
+      },
+      {
+        "id": "fall3-leicht-02",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Kaffee",
+        "prompt": "Zum Frühstück trinke ich meistens ___ Kaffee.",
+        "options": ["Ø", "einen", "den"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "accusative",
+        "rule": "unspecified_substance",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "„Kaffee“ bezeichnet hier eine unbestimmte Menge und steht deshalb ohne Artikel.",
+          "en": "“Kaffee” refers to an unspecified amount here, so no article is used.",
+          "ru": "Здесь имеется в виду неопределённое количество кофе, поэтому артикль не используется."
+        }
+      },
+      {
+        "id": "fall3-leicht-03",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Tasse",
+        "prompt": "Auf dem Tisch steht eine Tasse. Ich nehme ___ Tasse.",
+        "options": ["die", "eine", "Ø"],
+        "correctAnswer": "die",
+        "answerKind": "definite_article",
+        "grammarCase": "accusative",
+        "rule": "known_reference",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "Die Tasse wurde bereits genannt. Deshalb heißt es: „Ich nehme die Tasse.“",
+          "en": "The cup was already mentioned, so the correct form is “Ich nehme die Tasse.”",
+          "ru": "Чашка уже упоминалась, поэтому правильно: «Ich nehme die Tasse»."
+        }
+      },
+      {
+        "id": "fall3-leicht-04",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Niederlande",
+        "prompt": "Im Sommer besuchen wir ___ Niederlande.",
+        "options": ["die", "den", "Ø"],
+        "correctAnswer": "die",
+        "answerKind": "definite_article",
+        "grammarCase": "accusative",
+        "rule": "plural_country_with_article",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "Der Ländername steht im Plural mit Artikel: „Wir besuchen die Niederlande.“",
+          "en": "This country name is plural and takes an article: “Wir besuchen die Niederlande.”",
+          "ru": "Это название страны употребляется во множественном числе с артиклем: «Wir besuchen die Niederlande»."
+        }
+      },
+      {
+        "id": "fall3-leicht-05",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Türkei",
+        "prompt": "Leyla kommt aus ___ Türkei.",
+        "options": ["der", "die", "Ø"],
+        "correctAnswer": "der",
+        "answerKind": "definite_article",
+        "grammarCase": "dative",
+        "rule": "country_with_article_after_aus",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "Es heißt „die Türkei“. Nach „aus“ steht der Dativ: „aus der Türkei“.",
+          "en": "It is “die Türkei”. After “aus”, the dative form is “aus der Türkei”.",
+          "ru": "Правильно: «die Türkei». После «aus» используется дательный падеж: «aus der Türkei»."
+        }
+      },
+      {
+        "id": "fall3-leicht-06",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Bewegung",
+        "prompt": "Kinder brauchen ___ Bewegung.",
+        "options": ["Ø", "eine", "die"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "accusative",
+        "rule": "abstract_noun_general",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "„Bewegung“ wird allgemein verwendet und steht deshalb ohne Artikel.",
+          "en": "“Bewegung” is used in a general sense, so no article is needed.",
+          "ru": "Слово «Bewegung» употребляется в общем значении, поэтому артикль не нужен."
+        }
+      },
+      {
+        "id": "fall3-leicht-07",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Tür",
+        "prompt": "Es ist kalt. Bitte schließ ___ Tür.",
+        "options": ["die", "eine", "Ø"],
+        "correctAnswer": "die",
+        "answerKind": "definite_article",
+        "grammarCase": "accusative",
+        "rule": "situationally_identifiable",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "In der Situation ist klar, welche Tür gemeint ist. Deshalb steht der bestimmte Artikel.",
+          "en": "The situation makes it clear which door is meant, so the definite article is used.",
+          "ru": "Из ситуации понятно, о какой двери идёт речь, поэтому используется определённый артикль."
+        }
+      },
+      {
+        "id": "fall3-leicht-08",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Hotel",
+        "prompt": "Für die Reise suche ich ___ ruhiges Hotel.",
+        "options": ["ein", "das", "Ø"],
+        "correctAnswer": "ein",
+        "answerKind": "indefinite_article",
+        "grammarCase": "accusative",
+        "rule": "first_mention_neuter",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "Ein bestimmtes Hotel wurde noch nicht ausgewählt. „Hotel“ ist neutral: „ein ruhiges Hotel“.",
+          "en": "No specific hotel has been chosen. “Hotel” is neuter: “ein ruhiges Hotel”.",
+          "ru": "Конкретный отель ещё не выбран. «Hotel» среднего рода: «ein ruhiges Hotel»."
+        }
+      },
+      {
+        "id": "fall3-leicht-09",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Fahrrad",
+        "prompt": "Jeden Morgen fährt Jonas mit ___ Fahrrad zur Arbeit.",
+        "options": ["dem", "einem", "Ø"],
+        "correctAnswer": "dem",
+        "answerKind": "definite_article",
+        "grammarCase": "dative",
+        "rule": "means_of_transport_with_mit",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "Die übliche Verbindung lautet „mit dem Fahrrad“. Nach „mit“ steht der Dativ.",
+          "en": "The usual expression is “mit dem Fahrrad”. “Mit” takes the dative case.",
+          "ru": "Устойчивое сочетание: «mit dem Fahrrad». После «mit» используется дательный падеж."
+        }
+      },
+      {
+        "id": "fall3-leicht-10",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Musik",
+        "prompt": "Nach der Arbeit höre ich gern ___ Musik.",
+        "options": ["Ø", "eine", "die"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "accusative",
+        "rule": "general_activity_uncountable",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "„Musik“ wird hier allgemein verwendet und steht ohne Artikel.",
+          "en": "“Musik” is used generally here and takes no article.",
+          "ru": "Слово «Musik» употребляется здесь в общем значении и без артикля."
+        }
+      },
+      {
+        "id": "fall3-leicht-11",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Problem",
+        "prompt": "Wir haben ein Problem. Heute besprechen wir ___ Problem.",
+        "options": ["das", "ein", "Ø"],
+        "correctAnswer": "das",
+        "answerKind": "definite_article",
+        "grammarCase": "accusative",
+        "rule": "known_reference",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "Das Problem wurde bereits genannt. Deshalb heißt es „das Problem“.",
+          "en": "The problem was already mentioned, so the correct form is “das Problem”.",
+          "ru": "Проблема уже упоминалась, поэтому правильно: «das Problem»."
+        }
+      },
+      {
+        "id": "fall3-leicht-12",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Fahrräder",
+        "prompt": "Vor dem Haus stehen ___ Fahrräder.",
+        "options": ["Ø", "die", "den"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "nominative",
+        "rule": "indefinite_plural",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "Die Fahrräder werden erstmals und unbestimmt genannt. Im unbestimmten Plural steht kein Artikel.",
+          "en": "The bicycles are mentioned for the first time and are indefinite. The indefinite plural has no article.",
+          "ru": "Велосипеды впервые упоминаются неопределённо. Во множественном числе неопределённого артикля нет."
+        }
+      },
+      {
+        "id": "fall3-leicht-13",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Sonne",
+        "prompt": "Heute scheint ___ Sonne.",
+        "options": ["die", "eine", "Ø"],
+        "correctAnswer": "die",
+        "answerKind": "definite_article",
+        "grammarCase": "nominative",
+        "rule": "unique_reference",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "Die Sonne ist in diesem Zusammenhang eindeutig und steht mit dem bestimmten Artikel.",
+          "en": "The sun is uniquely identifiable here and takes the definite article.",
+          "ru": "Солнце в этом контексте является однозначно определённым, поэтому используется определённый артикль."
+        }
+      },
+      {
+        "id": "fall3-leicht-14",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Kollegin",
+        "prompt": "Auf der Konferenz sprach ich mit ___ neuen Kollegin aus Wien.",
+        "options": ["einer", "der", "Ø"],
+        "correctAnswer": "einer",
+        "answerKind": "indefinite_article",
+        "grammarCase": "dative",
+        "rule": "first_mention_after_mit",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "Die Kollegin wird erstmals genannt. Nach „mit“ steht der Dativ: „mit einer neuen Kollegin“.",
+          "en": "The colleague is mentioned for the first time. “Mit” takes the dative: “mit einer neuen Kollegin”.",
+          "ru": "Коллега упоминается впервые. После «mit» используется дательный падеж: «mit einer neuen Kollegin»."
+        }
+      },
+      {
+        "id": "fall3-leicht-15",
+        "gameId": "fall3",
+        "mode": "leicht",
+        "target": "Vertrag",
+        "prompt": "Wo ist der Vertrag? Ich brauche ___ Vertrag jetzt.",
+        "options": ["den", "einen", "Ø"],
+        "correctAnswer": "den",
+        "answerKind": "definite_article",
+        "grammarCase": "accusative",
+        "rule": "known_reference_masculine",
+        "difficulty": "leicht",
+        "repeatable": false,
+        "explanation": {
+          "de": "Der Vertrag wurde bereits genannt. Im Akkusativ lautet der bestimmte Artikel „den“.",
+          "en": "The contract was already mentioned. The masculine definite article in the accusative is “den”.",
+          "ru": "Договор уже упоминался. В винительном падеже определённый артикль мужского рода имеет форму «den»."
+        }
+      }
+    ]
+  }
+}

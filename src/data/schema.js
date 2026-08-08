@@ -1,0 +1,2 @@
+/** @typedef {{id:string,gameId:string,mode:'training'|'leicht'|'profi',prompt:string,context:string,options:string[],correctAnswer:string,hintKey:string|null,explanationKey:string|null,tags:string[],rule:string,difficulty:string,repeatable:boolean}} Task */
+export const TASK_FIELDS = ['id','gameId','mode','prompt','context','options','correctAnswer','hintKey','explanationKey','tags','rule','difficulty','repeatable'];

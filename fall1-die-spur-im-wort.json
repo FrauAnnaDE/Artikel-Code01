@@ -1,0 +1,632 @@
+{
+  "project": "DIE ARTIKEL-AKTE",
+  "caseId": "fall1",
+  "caseTitle": "Die Spur im Wort",
+  "contentVersion": 1,
+  "integrationInstructions": [
+    "Add this content to the existing Fall 1: Die Spur im Wort implementation.",
+    "Inspect the current project data schema first and adapt these records to it without changing the approved visual design, navigation, audio system, localization system, or progress system.",
+    "The task word and the answer options der, die, das always remain in German.",
+    "Hints and explanations must use the currently selected interface language: de, en, or ru.",
+    "Training contains all 15 tasks, is finite, allows hints, shows explanations immediately, and may repeat a wrongly answered task no more than once.",
+    "Leicht contains all 12 tasks, has no hints, and shows the explanation immediately after the answer.",
+    "Profi contains all 15 tasks, has no hints, and shows correct answers and explanations in the final review.",
+    "Do not invent additional words, hints, explanations, rules, or translations.",
+    "After integration, run the game through a local server and verify every task in DE, EN, and RU."
+  ],
+  "modeConfig": {
+    "training": {
+      "taskCount": 15,
+      "finite": true,
+      "hintsEnabled": true,
+      "feedbackTiming": "immediate",
+      "maxWrongRepeatsPerTask": 1
+    },
+    "leicht": {
+      "taskCount": 12,
+      "finite": true,
+      "hintsEnabled": false,
+      "feedbackTiming": "immediate",
+      "maxWrongRepeatsPerTask": 0
+    },
+    "profi": {
+      "taskCount": 15,
+      "finite": true,
+      "hintsEnabled": false,
+      "feedbackTiming": "final-review",
+      "maxWrongRepeatsPerTask": 0
+    }
+  },
+  "sharedHints": {
+    "look_at_ending": {
+      "de": "Achte auf die Endung.",
+      "en": "Pay attention to the ending.",
+      "ru": "Обратите внимание на окончание."
+    },
+    "word_group": {
+      "de": "Zu welcher Wortgruppe gehört das Wort?",
+      "en": "What category does this word belong to?",
+      "ru": "К какой группе слов относится это слово?"
+    },
+    "ending_not_person": {
+      "de": "Achte zuerst auf die Endung, nicht auf die Person.",
+      "en": "Look at the ending first, not at the person the word describes.",
+      "ru": "Сначала обратите внимание на окончание, а не на то, кого обозначает слово."
+    },
+    "person_gender": {
+      "de": "Bezeichnet das Wort einen Mann oder eine Frau?",
+      "en": "Does the word refer to a man or a woman?",
+      "ru": "Это слово обозначает мужчину или женщину?"
+    },
+    "last_part": {
+      "de": "Achte auf den letzten Teil des Wortes.",
+      "en": "Pay attention to the last part of the word.",
+      "ru": "Обратите внимание на последнюю часть слова."
+    },
+    "source_verb": {
+      "de": "Von welchem Verb kommt dieses Wort?",
+      "en": "Which verb does this word come from?",
+      "ru": "От какого глагола образовано это слово?"
+    }
+  },
+  "tasks": {
+    "training": [
+      {
+        "id": "fall1-training-01",
+        "word": "Wissenschaft",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "hint1Key": "look_at_ending",
+        "hint2": {
+          "de": "Substantive auf -schaft sind feminin.",
+          "en": "Nouns ending in -schaft are feminine.",
+          "ru": "Существительные на -schaft относятся к женскому роду."
+        },
+        "explanation": {
+          "de": "Es heißt die Wissenschaft. Die Endung -schaft zeigt, dass das Wort feminin ist.",
+          "en": "The correct form is die Wissenschaft. The ending -schaft shows that the noun is feminine.",
+          "ru": "Правильный вариант — die Wissenschaft. Окончание -schaft показывает, что существительное относится к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-training-02",
+        "word": "Museum",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "das",
+        "hint1Key": "look_at_ending",
+        "hint2": {
+          "de": "Viele Fremdwörter auf -um sind neutral.",
+          "en": "Many loanwords ending in -um are neuter.",
+          "ru": "Многие заимствованные существительные на -um относятся к среднему роду."
+        },
+        "explanation": {
+          "de": "Es heißt das Museum. Fremdwörter auf -um sind meistens neutral.",
+          "en": "The correct form is das Museum. Loanwords ending in -um are usually neuter.",
+          "ru": "Правильный вариант — das Museum. Заимствованные существительные на -um обычно относятся к среднему роду."
+        }
+      },
+      {
+        "id": "fall1-training-03",
+        "word": "Montag",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "der",
+        "hint1Key": "word_group",
+        "hint2": {
+          "de": "Wochentage, Monate und Jahreszeiten sind maskulin.",
+          "en": "Days of the week, months and seasons are masculine.",
+          "ru": "Названия дней недели, месяцев и времён года относятся к мужскому роду."
+        },
+        "explanation": {
+          "de": "Es heißt der Montag. Die Namen der Wochentage sind maskulin.",
+          "en": "The correct form is der Montag. The names of the days of the week are masculine.",
+          "ru": "Правильный вариант — der Montag. Названия дней недели относятся к мужскому роду."
+        }
+      },
+      {
+        "id": "fall1-training-04",
+        "word": "Rechnung",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "hint1Key": "look_at_ending",
+        "hint2": {
+          "de": "Substantive mit dem Suffix -ung sind feminin.",
+          "en": "Nouns with the suffix -ung are feminine.",
+          "ru": "Существительные с суффиксом -ung относятся к женскому роду."
+        },
+        "explanation": {
+          "de": "Es heißt die Rechnung. Das Suffix -ung zeigt, dass das Wort feminin ist.",
+          "en": "The correct form is die Rechnung. The suffix -ung shows that the noun is feminine.",
+          "ru": "Правильный вариант — die Rechnung. Суффикс -ung показывает, что существительное относится к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-training-05",
+        "word": "Mädchen",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "das",
+        "hint1Key": "ending_not_person",
+        "hint2": {
+          "de": "Verkleinerungsformen auf -chen und -lein sind immer neutral.",
+          "en": "Diminutive forms ending in -chen and -lein are always neuter.",
+          "ru": "Уменьшительные формы на -chen и -lein всегда относятся к среднему роду."
+        },
+        "explanation": {
+          "de": "Es heißt das Mädchen. Die Endung -chen ist immer neutral – auch wenn das Wort eine weibliche Person bezeichnet.",
+          "en": "The correct form is das Mädchen. The ending -chen is always neuter, even when the noun refers to a female person.",
+          "ru": "Правильный вариант — das Mädchen. Окончание -chen всегда относится к среднему роду, даже если слово обозначает лицо женского пола."
+        }
+      },
+      {
+        "id": "fall1-training-06",
+        "word": "Tourismus",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "der",
+        "hint1Key": "look_at_ending",
+        "hint2": {
+          "de": "Substantive auf -ismus sind maskulin.",
+          "en": "Nouns ending in -ismus are masculine.",
+          "ru": "Существительные на -ismus относятся к мужскому роду."
+        },
+        "explanation": {
+          "de": "Es heißt der Tourismus. Die Endung -ismus zeigt, dass das Wort maskulin ist.",
+          "en": "The correct form is der Tourismus. The ending -ismus shows that the noun is masculine.",
+          "ru": "Правильный вариант — der Tourismus. Окончание -ismus показывает, что существительное относится к мужскому роду."
+        }
+      },
+      {
+        "id": "fall1-training-07",
+        "word": "Ärztin",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "hint1Key": "person_gender",
+        "hint2": {
+          "de": "Personenbezeichnungen auf -in sind feminin.",
+          "en": "Words for female people ending in -in are feminine.",
+          "ru": "Названия лиц женского пола с окончанием -in относятся к женскому роду."
+        },
+        "explanation": {
+          "de": "Es heißt die Ärztin. Die Endung -in bezeichnet eine weibliche Person.",
+          "en": "The correct form is die Ärztin. The ending -in indicates a female person.",
+          "ru": "Правильный вариант — die Ärztin. Окончание -in указывает на лицо женского пола."
+        }
+      },
+      {
+        "id": "fall1-training-08",
+        "word": "Instrument",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "das",
+        "hint1Key": "look_at_ending",
+        "hint2": {
+          "de": "Viele Fremdwörter auf -ment sind neutral.",
+          "en": "Many loanwords ending in -ment are neuter.",
+          "ru": "Многие заимствованные существительные на -ment относятся к среднему роду."
+        },
+        "explanation": {
+          "de": "Es heißt das Instrument. Substantive auf -ment sind meistens neutral.",
+          "en": "The correct form is das Instrument. Nouns ending in -ment are usually neuter.",
+          "ru": "Правильный вариант — das Instrument. Существительные на -ment обычно относятся к среднему роду."
+        }
+      },
+      {
+        "id": "fall1-training-09",
+        "word": "Sicherheit",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "hint1Key": "look_at_ending",
+        "hint2": {
+          "de": "Substantive auf -heit und -keit sind feminin.",
+          "en": "Nouns ending in -heit and -keit are feminine.",
+          "ru": "Существительные на -heit и -keit относятся к женскому роду."
+        },
+        "explanation": {
+          "de": "Es heißt die Sicherheit. Die Endung -heit zeigt, dass das Wort feminin ist.",
+          "en": "The correct form is die Sicherheit. The ending -heit shows that the noun is feminine.",
+          "ru": "Правильный вариант — die Sicherheit. Окончание -heit показывает, что существительное относится к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-training-10",
+        "word": "Lehrling",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "der",
+        "hint1Key": "look_at_ending",
+        "hint2": {
+          "de": "Substantive auf -ling sind maskulin.",
+          "en": "Nouns ending in -ling are masculine.",
+          "ru": "Существительные на -ling относятся к мужскому роду."
+        },
+        "explanation": {
+          "de": "Es heißt der Lehrling. Die Endung -ling zeigt, dass das Wort maskulin ist.",
+          "en": "The correct form is der Lehrling. The ending -ling shows that the noun is masculine.",
+          "ru": "Правильный вариант — der Lehrling. Окончание -ling показывает, что существительное относится к мужскому роду."
+        }
+      },
+      {
+        "id": "fall1-training-11",
+        "word": "Bäckerei",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "hint1Key": "last_part",
+        "hint2": {
+          "de": "Substantive mit dem Suffix -ei sind meistens feminin.",
+          "en": "Nouns with the suffix -ei are usually feminine.",
+          "ru": "Существительные с суффиксом -ei обычно относятся к женскому роду."
+        },
+        "explanation": {
+          "de": "Es heißt die Bäckerei. Hier ist -ei ein Suffix. Deshalb ist das Wort feminin.",
+          "en": "The correct form is die Bäckerei. Here, -ei is a suffix, so the noun is feminine.",
+          "ru": "Правильный вариант — die Bäckerei. Здесь -ei является суффиксом, поэтому существительное относится к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-training-12",
+        "word": "Lesen",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "das",
+        "hint1Key": "source_verb",
+        "hint2": {
+          "de": "Als Nomen gebrauchte Verben sind neutral.",
+          "en": "Verbs used as nouns are neuter.",
+          "ru": "Глаголы, употреблённые как существительные, относятся к среднему роду."
+        },
+        "explanation": {
+          "de": "Es heißt das Lesen. Das Verb lesen wird hier als Nomen gebraucht. Substantivierte Verben sind neutral.",
+          "en": "The correct form is das Lesen. The verb lesen is used here as a noun. Nominalized verbs are neuter.",
+          "ru": "Правильный вариант — das Lesen. Глагол lesen здесь используется как существительное. Такие существительные относятся к среднему роду."
+        }
+      },
+      {
+        "id": "fall1-training-13",
+        "word": "Information",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "hint1Key": "look_at_ending",
+        "hint2": {
+          "de": "Substantive auf -ion sind feminin.",
+          "en": "Nouns ending in -ion are feminine.",
+          "ru": "Существительные на -ion относятся к женскому роду."
+        },
+        "explanation": {
+          "de": "Es heißt die Information. Die Endung -ion zeigt, dass das Wort feminin ist.",
+          "en": "The correct form is die Information. The ending -ion shows that the noun is feminine.",
+          "ru": "Правильный вариант — die Information. Окончание -ion показывает, что существительное относится к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-training-14",
+        "word": "Universität",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "hint1Key": "look_at_ending",
+        "hint2": {
+          "de": "Substantive auf -tät sind feminin.",
+          "en": "Nouns ending in -tät are feminine.",
+          "ru": "Существительные на -tät относятся к женскому роду."
+        },
+        "explanation": {
+          "de": "Es heißt die Universität. Die Endung -tät zeigt, dass das Wort feminin ist.",
+          "en": "The correct form is die Universität. The ending -tät shows that the noun is feminine.",
+          "ru": "Правильный вариант — die Universität. Окончание -tät показывает, что существительное относится к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-training-15",
+        "word": "Arzt",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "der",
+        "hint1Key": "person_gender",
+        "hint2": {
+          "de": "Bezeichnungen für männliche Personen und Berufe sind maskulin.",
+          "en": "Words for male people and male professions are masculine.",
+          "ru": "Слова, обозначающие мужчин и профессии в мужской форме, относятся к мужскому роду."
+        },
+        "explanation": {
+          "de": "Es heißt der Arzt. Das Wort bezeichnet hier eine männliche Person und ist deshalb maskulin.",
+          "en": "The correct form is der Arzt. The word refers to a male person, so it is masculine.",
+          "ru": "Правильный вариант — der Arzt. Слово обозначает мужчину, поэтому оно относится к мужскому роду."
+        }
+      }
+    ],
+    "leicht": [
+      {
+        "id": "fall1-leicht-01",
+        "word": "Mittwoch",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "der",
+        "explanation": {
+          "de": "Es heißt der Mittwoch. Die Namen der Wochentage sind maskulin.",
+          "en": "The correct form is der Mittwoch. The names of the days of the week are masculine.",
+          "ru": "Правильный вариант — der Mittwoch. Названия дней недели относятся к мужскому роду."
+        }
+      },
+      {
+        "id": "fall1-leicht-02",
+        "word": "Herbst",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "der",
+        "explanation": {
+          "de": "Es heißt der Herbst. Die Namen der Jahreszeiten sind maskulin.",
+          "en": "The correct form is der Herbst. The names of the seasons are masculine.",
+          "ru": "Правильный вариант — der Herbst. Названия времён года относятся к мужскому роду."
+        }
+      },
+      {
+        "id": "fall1-leicht-03",
+        "word": "Optimismus",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "der",
+        "explanation": {
+          "de": "Es heißt der Optimismus. Substantive auf -ismus sind maskulin.",
+          "en": "The correct form is der Optimismus. Nouns ending in -ismus are masculine.",
+          "ru": "Правильный вариант — der Optimismus. Существительные на -ismus относятся к мужскому роду."
+        }
+      },
+      {
+        "id": "fall1-leicht-04",
+        "word": "Schmetterling",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "der",
+        "explanation": {
+          "de": "Es heißt der Schmetterling. Die Endung -ling zeigt, dass das Wort maskulin ist.",
+          "en": "The correct form is der Schmetterling. The ending -ling shows that the noun is masculine.",
+          "ru": "Правильный вариант — der Schmetterling. Окончание -ling показывает, что существительное относится к мужскому роду."
+        }
+      },
+      {
+        "id": "fall1-leicht-05",
+        "word": "Einladung",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "explanation": {
+          "de": "Es heißt die Einladung. Das Suffix -ung zeigt, dass das Wort feminin ist.",
+          "en": "The correct form is die Einladung. The suffix -ung shows that the noun is feminine.",
+          "ru": "Правильный вариант — die Einladung. Суффикс -ung показывает, что существительное относится к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-leicht-06",
+        "word": "Möglichkeit",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "explanation": {
+          "de": "Es heißt die Möglichkeit. Substantive auf -heit und -keit sind feminin.",
+          "en": "The correct form is die Möglichkeit. Nouns ending in -heit and -keit are feminine.",
+          "ru": "Правильный вариант — die Möglichkeit. Существительные на -heit и -keit относятся к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-leicht-07",
+        "word": "Landschaft",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "explanation": {
+          "de": "Es heißt die Landschaft. Die Endung -schaft zeigt, dass das Wort feminin ist.",
+          "en": "The correct form is die Landschaft. The ending -schaft shows that the noun is feminine.",
+          "ru": "Правильный вариант — die Landschaft. Окончание -schaft показывает, что существительное относится к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-leicht-08",
+        "word": "Diskussion",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "explanation": {
+          "de": "Es heißt die Diskussion. Substantive auf -ion sind feminin.",
+          "en": "The correct form is die Diskussion. Nouns ending in -ion are feminine.",
+          "ru": "Правильный вариант — die Diskussion. Существительные на -ion относятся к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-leicht-09",
+        "word": "Zentrum",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "das",
+        "explanation": {
+          "de": "Es heißt das Zentrum. Viele Fremdwörter auf -um sind neutral.",
+          "en": "The correct form is das Zentrum. Many loanwords ending in -um are neuter.",
+          "ru": "Правильный вариант — das Zentrum. Многие заимствованные существительные на -um относятся к среднему роду."
+        }
+      },
+      {
+        "id": "fall1-leicht-10",
+        "word": "Dokument",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "das",
+        "explanation": {
+          "de": "Es heißt das Dokument. Substantive auf -ment sind meistens neutral.",
+          "en": "The correct form is das Dokument. Nouns ending in -ment are usually neuter.",
+          "ru": "Правильный вариант — das Dokument. Существительные на -ment обычно относятся к среднему роду."
+        }
+      },
+      {
+        "id": "fall1-leicht-11",
+        "word": "Brötchen",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "das",
+        "explanation": {
+          "de": "Es heißt das Brötchen. Verkleinerungsformen auf -chen sind immer neutral.",
+          "en": "The correct form is das Brötchen. Diminutive forms ending in -chen are always neuter.",
+          "ru": "Правильный вариант — das Brötchen. Уменьшительные формы на -chen всегда относятся к среднему роду."
+        }
+      },
+      {
+        "id": "fall1-leicht-12",
+        "word": "Schwimmen",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "das",
+        "explanation": {
+          "de": "Es heißt das Schwimmen. Das Verb schwimmen wird hier als Nomen gebraucht. Substantivierte Verben sind neutral.",
+          "en": "The correct form is das Schwimmen. The verb schwimmen is used here as a noun. Nominalized verbs are neuter.",
+          "ru": "Правильный вариант — das Schwimmen. Глагол schwimmen здесь используется как существительное. Такие существительные относятся к среднему роду."
+        }
+      }
+    ],
+    "profi": [
+      {
+        "id": "fall1-profi-01",
+        "word": "Frühling",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "der",
+        "explanation": {
+          "de": "Es heißt der Frühling. Das Wort bezeichnet eine Jahreszeit und endet außerdem auf -ling. Beide Merkmale zeigen den maskulinen Artikel.",
+          "en": "The correct form is der Frühling. The word names a season and also ends in -ling. Both features indicate the masculine article.",
+          "ru": "Правильный вариант — der Frühling. Слово обозначает время года и также оканчивается на -ling. Оба признака указывают на мужской род."
+        }
+      },
+      {
+        "id": "fall1-profi-02",
+        "word": "Januar",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "der",
+        "explanation": {
+          "de": "Es heißt der Januar. Die Namen der Monate sind maskulin.",
+          "en": "The correct form is der Januar. The names of the months are masculine.",
+          "ru": "Правильный вариант — der Januar. Названия месяцев относятся к мужскому роду."
+        }
+      },
+      {
+        "id": "fall1-profi-03",
+        "word": "Sprung",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "der",
+        "explanation": {
+          "de": "Es heißt der Sprung. Hier ist -ung kein feminines Suffix. Das Wort ist eine Ausnahme und maskulin.",
+          "en": "The correct form is der Sprung. Here, -ung is not a feminine suffix. The noun is an exception and is masculine.",
+          "ru": "Правильный вариант — der Sprung. Здесь -ung не является суффиксом женского рода. Это слово — исключение и относится к мужскому роду."
+        }
+      },
+      {
+        "id": "fall1-profi-04",
+        "word": "Moment",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "der",
+        "explanation": {
+          "de": "Es heißt der Moment. Obwohl das Wort mit den Buchstaben -ment endet, ist es maskulin. Es ist eine wichtige Ausnahme.",
+          "en": "The correct form is der Moment. Although the word ends with the letters -ment, it is masculine. It is an important exception.",
+          "ru": "Правильный вариант — der Moment. Хотя слово оканчивается буквами -ment, оно относится к мужскому роду. Это важное исключение."
+        }
+      },
+      {
+        "id": "fall1-profi-05",
+        "word": "Entscheidung",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "explanation": {
+          "de": "Es heißt die Entscheidung. Das Suffix -ung zeigt, dass das Wort feminin ist.",
+          "en": "The correct form is die Entscheidung. The suffix -ung shows that the noun is feminine.",
+          "ru": "Правильный вариант — die Entscheidung. Суффикс -ung показывает, что существительное относится к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-profi-06",
+        "word": "Persönlichkeit",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "explanation": {
+          "de": "Es heißt die Persönlichkeit. Die Endung -keit zeigt, dass das Wort feminin ist.",
+          "en": "The correct form is die Persönlichkeit. The ending -keit shows that the noun is feminine.",
+          "ru": "Правильный вариант — die Persönlichkeit. Окончание -keit показывает, что существительное относится к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-profi-07",
+        "word": "Gesellschaft",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "explanation": {
+          "de": "Es heißt die Gesellschaft. Substantive auf -schaft sind feminin.",
+          "en": "The correct form is die Gesellschaft. Nouns ending in -schaft are feminine.",
+          "ru": "Правильный вариант — die Gesellschaft. Существительные на -schaft относятся к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-profi-08",
+        "word": "Konditorei",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "explanation": {
+          "de": "Es heißt die Konditorei. Hier ist -ei ein Suffix. Solche Substantive sind meistens feminin.",
+          "en": "The correct form is die Konditorei. Here, -ei is a suffix. Nouns of this type are usually feminine.",
+          "ru": "Правильный вариант — die Konditorei. Здесь -ei является суффиксом. Существительные такого типа обычно относятся к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-profi-09",
+        "word": "Kommunikation",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "explanation": {
+          "de": "Es heißt die Kommunikation. Die Endung -ion zeigt, dass das Wort feminin ist.",
+          "en": "The correct form is die Kommunikation. The ending -ion shows that the noun is feminine.",
+          "ru": "Правильный вариант — die Kommunikation. Окончание -ion показывает, что существительное относится к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-profi-10",
+        "word": "Identität",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "die",
+        "explanation": {
+          "de": "Es heißt die Identität. Substantive auf -tät sind feminin.",
+          "en": "The correct form is die Identität. Nouns ending in -tät are feminine.",
+          "ru": "Правильный вариант — die Identität. Существительные на -tät относятся к женскому роду."
+        }
+      },
+      {
+        "id": "fall1-profi-11",
+        "word": "Publikum",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "das",
+        "explanation": {
+          "de": "Es heißt das Publikum. Viele Fremdwörter auf -um sind neutral.",
+          "en": "The correct form is das Publikum. Many loanwords ending in -um are neuter.",
+          "ru": "Правильный вариант — das Publikum. Многие заимствованные существительные на -um относятся к среднему роду."
+        }
+      },
+      {
+        "id": "fall1-profi-12",
+        "word": "Experiment",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "das",
+        "explanation": {
+          "de": "Es heißt das Experiment. Substantive auf -ment sind meistens neutral.",
+          "en": "The correct form is das Experiment. Nouns ending in -ment are usually neuter.",
+          "ru": "Правильный вариант — das Experiment. Существительные на -ment обычно относятся к среднему роду."
+        }
+      },
+      {
+        "id": "fall1-profi-13",
+        "word": "Schreiben",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "das",
+        "explanation": {
+          "de": "Es heißt das Schreiben. Das Verb schreiben wird als Nomen gebraucht. Substantivierte Verben sind neutral.",
+          "en": "The correct form is das Schreiben. The verb schreiben is used as a noun. Nominalized verbs are neuter.",
+          "ru": "Правильный вариант — das Schreiben. Глагол schreiben используется как существительное. Такие существительные относятся к среднему роду."
+        }
+      },
+      {
+        "id": "fall1-profi-14",
+        "word": "Fräulein",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "das",
+        "explanation": {
+          "de": "Es heißt das Fräulein. Verkleinerungsformen auf -lein sind immer neutral. Als Anrede ist das Wort heute veraltet.",
+          "en": "The correct form is das Fräulein. Diminutive forms ending in -lein are always neuter. The word is now outdated as a form of address.",
+          "ru": "Правильный вариант — das Fräulein. Уменьшительные формы на -lein всегда относятся к среднему роду. Сегодня это слово устарело как форма обращения."
+        }
+      },
+      {
+        "id": "fall1-profi-15",
+        "word": "Ei",
+        "options": ["der", "die", "das"],
+        "correctAnswer": "das",
+        "explanation": {
+          "de": "Es heißt das Ei. Die Buchstaben -ei sind hier kein Suffix. Das Wort gehört deshalb nicht zur Regel „Substantive auf -ei sind feminin“.",
+          "en": "The correct form is das Ei. Here, the letters -ei are not a suffix, so the word does not follow the rule that nouns with the suffix -ei are feminine.",
+          "ru": "Правильный вариант — das Ei. Здесь буквы -ei не являются суффиксом, поэтому слово не подчиняется правилу о женском роде существительных с суффиксом -ei."
+        }
+      }
+    ]
+  }
+}

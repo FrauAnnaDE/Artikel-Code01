@@ -1,0 +1,316 @@
+{
+  "project": "DIE ARTIKEL-AKTE",
+  "caseId": "fall3",
+  "caseTitle": "Der letzte Beweis",
+  "packageScope": "profi_only",
+  "contentVersion": 1,
+  "zeroArticleDisplay": "Ø",
+  "integrationInstructions": [
+    "Integrate these tasks only into Fall 3, mode Profi.",
+    "Replace the temporary Training fallback for Fall 3 Profi with this dedicated array.",
+    "Preserve the existing code-wheel mechanic, progress, clues, localization, audio and saved state.",
+    "German prompts and options must remain unchanged for every interface language.",
+    "Profi is finite: exactly 15 tasks, no hints, no per-answer explanation, and final accuracy plus review after completion.",
+    "Use the localized explanations only in the final review.",
+    "Do not copy these tasks into Training or Leicht and do not mix them with development fixtures."
+  ],
+  "modeConfig": {
+    "profi": {
+      "taskCount": 15,
+      "hints": false,
+      "feedback": "after_session",
+      "explanation": "final_review",
+      "timer": false,
+      "lives": false
+    }
+  },
+  "tasks": {
+    "profi": [
+      {
+        "id": "fall3-profi-01",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Einigung",
+        "prompt": "Nach langen Verhandlungen erzielten beide Seiten ___ Einigung.",
+        "options": ["eine", "die", "Ø"],
+        "correctAnswer": "eine",
+        "answerKind": "indefinite_article",
+        "grammarCase": "accusative",
+        "rule": "first_mention_feminine",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "Die Einigung wird erstmals genannt und ist nicht näher bestimmt: „eine Einigung erzielen“.",
+          "en": "The agreement is mentioned for the first time and is not further specified: “eine Einigung erzielen”.",
+          "ru": "Договорённость упоминается впервые и не конкретизируется: «eine Einigung erzielen»."
+        }
+      },
+      {
+        "id": "fall3-profi-02",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Strategie",
+        "prompt": "Die Geschäftsführung hat gestern eine neue Strategie vorgestellt. Ab Januar setzt das Team ___ Strategie um.",
+        "options": ["die", "eine", "Ø"],
+        "correctAnswer": "die",
+        "answerKind": "definite_article",
+        "grammarCase": "accusative",
+        "rule": "known_reference",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "Die Strategie wurde bereits eingeführt und ist deshalb bestimmt: „die Strategie“.",
+          "en": "The strategy has already been introduced and is therefore definite: “die Strategie”.",
+          "ru": "Стратегия уже была упомянута и поэтому является определённой: «die Strategie»."
+        }
+      },
+      {
+        "id": "fall3-profi-03",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Spezialisten",
+        "prompt": "Für eine neu geschaffene Stelle sucht die Kanzlei ___ erfahrenen Spezialisten für internationales Steuerrecht.",
+        "options": ["einen", "den", "Ø"],
+        "correctAnswer": "einen",
+        "answerKind": "indefinite_article",
+        "grammarCase": "accusative",
+        "rule": "unspecified_person_singular",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "Gesucht wird eine noch nicht bestimmte Person. „Spezialist“ ist maskulin: „einen Spezialisten“.",
+          "en": "The firm is looking for a person who has not yet been identified. “Spezialist” is masculine: “einen Spezialisten”.",
+          "ru": "Ищут пока не определённого конкретно человека. «Spezialist» мужского рода: «einen Spezialisten»."
+        }
+      },
+      {
+        "id": "fall3-profi-04",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Ruhe",
+        "prompt": "Nach Abschluss des Projekts braucht das Team ___ Ruhe.",
+        "options": ["Ø", "eine", "die"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "accusative",
+        "rule": "abstract_noun_general",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "„Ruhe“ wird als allgemeines Bedürfnis verwendet und steht hier ohne Artikel.",
+          "en": "“Ruhe” is used as a general need here and takes no article.",
+          "ru": "Слово «Ruhe» обозначает общую потребность и употребляется здесь без артикля."
+        }
+      },
+      {
+        "id": "fall3-profi-05",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Angebot",
+        "prompt": "Wir haben gestern ein Angebot erhalten. Der Kunde prüft ___ Angebot noch.",
+        "options": ["das", "ein", "Ø"],
+        "correctAnswer": "das",
+        "answerKind": "definite_article",
+        "grammarCase": "accusative",
+        "rule": "known_reference",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "Das Angebot wurde im ersten Satz eingeführt und ist nun bestimmt: „das Angebot“.",
+          "en": "The offer was introduced in the first sentence and is now definite: “das Angebot”.",
+          "ru": "Предложение было введено в первом предложении и теперь определено: «das Angebot»."
+        }
+      },
+      {
+        "id": "fall3-profi-06",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Informationen",
+        "prompt": "Der Bericht enthält ___ Informationen, die bisher nicht veröffentlicht wurden.",
+        "options": ["Ø", "die", "den"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "accusative",
+        "rule": "indefinite_plural_with_relative_clause",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "Die Informationen werden erstmals und unbestimmt eingeführt. Im unbestimmten Plural steht kein Artikel.",
+          "en": "The information items are introduced for the first time and indefinitely. The indefinite plural takes no article.",
+          "ru": "Сведения впервые вводятся как неопределённые. Во множественном числе неопределённого артикля нет."
+        }
+      },
+      {
+        "id": "fall3-profi-07",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Vereinigten Staaten",
+        "prompt": "Nächsten Monat reist die Delegation in ___ Vereinigten Staaten.",
+        "options": ["die", "den", "Ø"],
+        "correctAnswer": "die",
+        "answerKind": "definite_article",
+        "grammarCase": "accusative",
+        "rule": "plural_country_direction",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "Der Ländername steht im Plural mit Artikel. Bei einer Richtung heißt es „in die Vereinigten Staaten“.",
+          "en": "This country name is plural and takes an article. Direction requires “in die Vereinigten Staaten”.",
+          "ru": "Название страны употребляется во множественном числе с артиклем. При указании направления: «in die Vereinigten Staaten»."
+        }
+      },
+      {
+        "id": "fall3-profi-08",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Vertreterin",
+        "prompt": "Während der Konferenz sprach er mit ___ Vertreterin des Ministeriums, deren Namen er vorher nicht kannte.",
+        "options": ["einer", "der", "Ø"],
+        "correctAnswer": "einer",
+        "answerKind": "indefinite_article",
+        "grammarCase": "dative",
+        "rule": "first_mention_after_mit",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "Die Vertreterin wird erstmals genannt und ist nicht eindeutig bestimmt. Nach „mit“ steht „einer“.",
+          "en": "The representative is mentioned for the first time and is not uniquely identified. After “mit”, the form is “einer”.",
+          "ru": "Представительница упоминается впервые и не определена однозначно. После «mit» используется форма «einer»."
+        }
+      },
+      {
+        "id": "fall3-profi-09",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Antwort",
+        "prompt": "Der Kunde wartet auf ___ Antwort, die wir ihm gestern versprochen haben.",
+        "options": ["die", "eine", "Ø"],
+        "correctAnswer": "die",
+        "answerKind": "definite_article",
+        "grammarCase": "accusative",
+        "rule": "specified_by_relative_clause",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "Der Relativsatz bestimmt die erwartete Antwort eindeutig. Deshalb steht der bestimmte Artikel „die“.",
+          "en": "The relative clause uniquely identifies the expected answer, so the definite article “die” is used.",
+          "ru": "Придаточное предложение однозначно определяет ожидаемый ответ, поэтому используется определённый артикль «die»."
+        }
+      },
+      {
+        "id": "fall3-profi-10",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Kenntnisse",
+        "prompt": "Für diese Position sind ___ Kenntnisse in SAP erforderlich.",
+        "options": ["Ø", "die", "den"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "nominative",
+        "rule": "indefinite_plural",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "Die Kenntnisse werden allgemein und im unbestimmten Plural genannt. Deshalb steht kein Artikel.",
+          "en": "The skills are mentioned generally in the indefinite plural, so no article is used.",
+          "ru": "Знания упоминаются в общем смысле и в неопределённом множественном числе, поэтому артикль не используется."
+        }
+      },
+      {
+        "id": "fall3-profi-11",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Leitung",
+        "prompt": "Im Januar übernahm sie ___ Leitung der Abteilung.",
+        "options": ["die", "eine", "Ø"],
+        "correctAnswer": "die",
+        "answerKind": "definite_article",
+        "grammarCase": "accusative",
+        "rule": "specific_function",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "Die Ergänzung „der Abteilung“ bestimmt die konkrete Leitungsfunktion: „die Leitung der Abteilung“.",
+          "en": "The phrase “der Abteilung” identifies the specific management role: “die Leitung der Abteilung”.",
+          "ru": "Дополнение «der Abteilung» определяет конкретную руководящую функцию: «die Leitung der Abteilung»."
+        }
+      },
+      {
+        "id": "fall3-profi-12",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Eindruck",
+        "prompt": "Nach dem Gespräch hatte ich ___ Eindruck, dass noch Informationen fehlen.",
+        "options": ["den", "einen", "Ø"],
+        "correctAnswer": "den",
+        "answerKind": "definite_article",
+        "grammarCase": "accusative",
+        "rule": "fixed_expression_den_eindruck_haben",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "Die feste Verbindung lautet „den Eindruck haben, dass …“.",
+          "en": "The standard expression is “den Eindruck haben, dass …”.",
+          "ru": "Устойчивое выражение: «den Eindruck haben, dass …»."
+        }
+      },
+      {
+        "id": "fall3-profi-13",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Nachweis",
+        "prompt": "Für den Antrag benötigen Sie ___ gültigen Nachweis.",
+        "options": ["einen", "den", "Ø"],
+        "correctAnswer": "einen",
+        "answerKind": "indefinite_article",
+        "grammarCase": "accusative",
+        "rule": "unspecified_required_document",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "Gefordert wird ein gültiger Nachweis, aber kein bereits bestimmtes Dokument: „einen gültigen Nachweis“.",
+          "en": "A valid certificate is required, but no previously identified document is meant: “einen gültigen Nachweis”.",
+          "ru": "Требуется действительное подтверждение, но не конкретный ранее названный документ: «einen gültigen Nachweis»."
+        }
+      },
+      {
+        "id": "fall3-profi-14",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Schweiz",
+        "prompt": "In ___ Schweiz gelten andere Bestimmungen.",
+        "options": ["der", "die", "Ø"],
+        "correctAnswer": "der",
+        "answerKind": "definite_article",
+        "grammarCase": "dative",
+        "rule": "country_with_article_location",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "Es heißt „die Schweiz“. Bei einer Ortsangabe mit „in“ steht der Dativ: „in der Schweiz“.",
+          "en": "It is “die Schweiz”. Location with “in” takes the dative: “in der Schweiz”.",
+          "ru": "Правильно: «die Schweiz». При обозначении места после «in» используется дательный падеж: «in der Schweiz»."
+        }
+      },
+      {
+        "id": "fall3-profi-15",
+        "gameId": "fall3",
+        "mode": "profi",
+        "target": "Tschechien",
+        "prompt": "Das Unternehmen liefert seine Produkte nach ___ Tschechien.",
+        "options": ["Ø", "dem", "das"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "dative",
+        "rule": "country_without_article_after_nach",
+        "difficulty": "profi",
+        "repeatable": false,
+        "explanation": {
+          "de": "„Tschechien“ wird ohne Artikel verwendet. Nach „nach“ steht deshalb direkt der Ländername.",
+          "en": "“Tschechien” is used without an article, so the country name follows “nach” directly.",
+          "ru": "Название «Tschechien» употребляется без артикля, поэтому после «nach» сразу следует название страны."
+        }
+      }
+    ]
+  }
+}

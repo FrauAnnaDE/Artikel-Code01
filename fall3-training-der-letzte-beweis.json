@@ -1,0 +1,412 @@
+{
+  "project": "DIE ARTIKEL-AKTE",
+  "caseId": "fall3",
+  "caseTitle": "Der letzte Beweis",
+  "packageScope": "training_only",
+  "contentVersion": 1,
+  "zeroArticleDisplay": "Ø",
+  "integrationInstructions": [
+    "Integrate this file only into Fall 3: Der letzte Beweis, mode Training.",
+    "First inspect the existing project and adapt these data to its current schema; do not rebuild or redesign the project.",
+    "Preserve Fall 1, Fall 2, the existing clues, audio, localization, navigation, progress and result systems.",
+    "Use the existing Fall 3 code-wheel mechanic. Each task option becomes a sector of the code wheel.",
+    "The option Ø means that no article is inserted. It must still count as an explicit answered state and remain visibly selected on the wheel and in the answer slot.",
+    "German prompts and answer options must remain in German for every interface language.",
+    "Display hint1, hint2 and explanation in the currently selected interface language: de, en or ru.",
+    "Training is finite: exactly 15 tasks, no timer, no lives, two staged hints, immediate explanation after answering, and an incorrectly answered task may repeat no more than once.",
+    "Do not invent or add Leicht or Profi learning content. Leave their existing data unchanged or empty.",
+    "Do not add these tasks to development fixtures or mix them with placeholders.",
+    "After integration, test the Training mode in DE, EN and RU using a local development server and verify the Ø answer state, progress saving and the existing clue reward."
+  ],
+  "modeConfig": {
+    "training": {
+      "taskCount": 15,
+      "hints": true,
+      "hintSteps": 2,
+      "feedback": "immediate",
+      "explanation": "after_each_answer",
+      "maxWrongRepeatPerTask": 1,
+      "timer": false,
+      "lives": false
+    }
+  },
+  "tasks": {
+    "training": [
+      {
+        "id": "fall3-training-01",
+        "target": "Architektin",
+        "prompt": "Meine Schwester arbeitet seit fünf Jahren als ___ Architektin.",
+        "options": ["eine", "die", "Ø"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "nominative",
+        "rule": "profession_after_von_beruf",
+        "hint1": {
+          "de": "Ist „Architektin“ hier eine Berufsbezeichnung?",
+          "en": "Is “Architektin” being used as a profession here?",
+          "ru": "Слово «Architektin» обозначает здесь профессию?"
+        },
+        "hint2": {
+          "de": "Nach „von Beruf“ steht die Berufsbezeichnung normalerweise ohne Artikel.",
+          "en": "After “von Beruf”, professions normally take no article.",
+          "ru": "После «von Beruf» название профессии обычно употребляется без артикля."
+        },
+        "explanation": {
+          "de": "Es heißt: „Meine Schwester ist von Beruf Architektin.“ Berufsbezeichnungen stehen nach „von Beruf“ ohne Artikel.",
+          "en": "The correct sentence is: “Meine Schwester ist von Beruf Architektin.” Professions used after “von Beruf” take no article.",
+          "ru": "Правильное предложение: «Meine Schwester ist von Beruf Architektin». Названия профессий после «von Beruf» употребляются без артикля."
+        }
+      },
+      {
+        "id": "fall3-training-02",
+        "target": "Lehrer",
+        "prompt": "Nach dem Studium möchte Paul ___ Lehrer werden.",
+        "options": ["ein", "der", "Ø"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "nominative",
+        "rule": "profession_after_werden",
+        "hint1": {
+          "de": "Welchen Beruf möchte Paul später haben?",
+          "en": "What profession does Paul want to have later?",
+          "ru": "Кем Пауль хочет стать после учёбы?"
+        },
+        "hint2": {
+          "de": "Nach „werden“ steht eine Berufsbezeichnung normalerweise ohne Artikel.",
+          "en": "After “werden”, a profession normally takes no article.",
+          "ru": "После «werden» название профессии обычно употребляется без артикля."
+        },
+        "explanation": {
+          "de": "Es heißt: „Paul möchte Lehrer werden.“ Eine Berufsbezeichnung nach „werden“ steht hier ohne Artikel.",
+          "en": "The correct sentence is: “Paul möchte Lehrer werden.” A profession used after “werden” takes no article here.",
+          "ru": "Правильное предложение: «Paul möchte Lehrer werden». Название профессии после «werden» употребляется здесь без артикля."
+        }
+      },
+      {
+        "id": "fall3-training-03",
+        "target": "Deutsch",
+        "prompt": "Im Büro spricht Elena meistens ___ Deutsch.",
+        "options": ["das", "ein", "Ø"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "accusative",
+        "rule": "language_name",
+        "hint1": {
+          "de": "Ist „Deutsch“ hier der Name einer Sprache?",
+          "en": "Is “Deutsch” the name of a language here?",
+          "ru": "Является ли «Deutsch» названием языка?"
+        },
+        "hint2": {
+          "de": "Sprachnamen stehen normalerweise ohne Artikel.",
+          "en": "Names of languages normally take no article.",
+          "ru": "Названия языков обычно употребляются без артикля."
+        },
+        "explanation": {
+          "de": "Es heißt: „Im Büro spricht Elena meistens Deutsch.“ Der Sprachname „Deutsch“ steht ohne Artikel.",
+          "en": "The correct sentence is: “Im Büro spricht Elena meistens Deutsch.” The language name “Deutsch” takes no article.",
+          "ru": "Правильное предложение: «Im Büro spricht Elena meistens Deutsch». Название языка «Deutsch» употребляется без артикля."
+        }
+      },
+      {
+        "id": "fall3-training-04",
+        "target": "Hamburg",
+        "prompt": "Morgen fahren wir nach ___ Hamburg.",
+        "options": ["das", "einem", "Ø"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "dative",
+        "rule": "city_name_after_nach",
+        "hint1": {
+          "de": "Ist Hamburg eine Stadt?",
+          "en": "Is Hamburg a city?",
+          "ru": "Гамбург — это город?"
+        },
+        "hint2": {
+          "de": "Städtenamen stehen nach „nach“ ohne Artikel.",
+          "en": "City names take no article after “nach”.",
+          "ru": "Названия городов после «nach» употребляются без артикля."
+        },
+        "explanation": {
+          "de": "Es heißt: „Morgen fahren wir nach Hamburg.“ Vor Städtenamen steht normalerweise kein Artikel.",
+          "en": "The correct sentence is: “Morgen fahren wir nach Hamburg.” City names normally take no article.",
+          "ru": "Правильное предложение: «Morgen fahren wir nach Hamburg». Перед названиями городов артикль обычно не используется."
+        }
+      },
+      {
+        "id": "fall3-training-05",
+        "target": "Österreich",
+        "prompt": "Seit drei Jahren lebt Amir in ___ Österreich.",
+        "options": ["dem", "einem", "Ø"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "dative",
+        "rule": "country_without_article",
+        "hint1": {
+          "de": "Hat der Ländername „Österreich“ normalerweise einen Artikel?",
+          "en": "Does the country name “Österreich” normally have an article?",
+          "ru": "Употребляется ли название страны «Österreich» с артиклем?"
+        },
+        "hint2": {
+          "de": "Die meisten Ländernamen stehen ohne Artikel.",
+          "en": "Most country names take no article.",
+          "ru": "Большинство названий стран употребляется без артикля."
+        },
+        "explanation": {
+          "de": "Es heißt: „Amir lebt in Österreich.“ Der Ländername „Österreich“ wird normalerweise ohne Artikel verwendet.",
+          "en": "The correct sentence is: “Amir lebt in Österreich.” The country name “Österreich” normally takes no article.",
+          "ru": "Правильное предложение: «Amir lebt in Österreich». Название страны «Österreich» обычно употребляется без артикля."
+        }
+      },
+      {
+        "id": "fall3-training-06",
+        "target": "Schweiz",
+        "prompt": "Nächsten Sommer fahren wir in ___ Schweiz.",
+        "options": ["die", "eine", "Ø"],
+        "correctAnswer": "die",
+        "answerKind": "definite_article",
+        "grammarCase": "accusative",
+        "rule": "country_with_article",
+        "hint1": {
+          "de": "Gehört „Schweiz“ zu den Ländernamen mit Artikel?",
+          "en": "Is “Schweiz” one of the country names used with an article?",
+          "ru": "Относится ли «Schweiz» к названиям стран, которые употребляются с артиклем?"
+        },
+        "hint2": {
+          "de": "Es heißt „die Schweiz“. Bei einer Bewegung in ein Land steht hier der Akkusativ.",
+          "en": "It is “die Schweiz”. Movement into the country requires the accusative case here.",
+          "ru": "Правильно: «die Schweiz». При движении в страну здесь используется винительный падеж."
+        },
+        "explanation": {
+          "de": "Es heißt: „Wir fahren in die Schweiz.“ Der Ländername „Schweiz“ wird mit dem bestimmten Artikel verwendet.",
+          "en": "The correct sentence is: “Wir fahren in die Schweiz.” The country name “Schweiz” is used with the definite article.",
+          "ru": "Правильное предложение: «Wir fahren in die Schweiz». Название страны «Schweiz» употребляется с определённым артиклем."
+        }
+      },
+      {
+        "id": "fall3-training-07",
+        "target": "Gäste",
+        "prompt": "Vor dem Eingang warten schon ___ Gäste.",
+        "options": ["die", "den", "Ø"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "nominative",
+        "rule": "indefinite_plural",
+        "hint1": {
+          "de": "Wissen wir, welche Gäste vor dem Eingang warten?",
+          "en": "Do we know which guests are waiting outside?",
+          "ru": "Мы знаем, какие именно гости ждут перед входом?"
+        },
+        "hint2": {
+          "de": "Im Plural gibt es keinen unbestimmten Artikel.",
+          "en": "There is no indefinite article in the plural.",
+          "ru": "Во множественном числе неопределённого артикля нет."
+        },
+        "explanation": {
+          "de": "Es heißt: „Vor dem Eingang warten schon Gäste.“ Die Gäste werden zum ersten Mal genannt. Im unbestimmten Plural steht kein Artikel.",
+          "en": "The correct sentence is: “Vor dem Eingang warten schon Gäste.” The guests are mentioned for the first time. The indefinite plural takes no article.",
+          "ru": "Правильное предложение: «Vor dem Eingang warten schon Gäste». Гости упоминаются впервые. В неопределённом множественном числе артикль не используется."
+        }
+      },
+      {
+        "id": "fall3-training-08",
+        "target": "Teilnehmer",
+        "prompt": "Unsere Teilnehmer sind schon angekommen. ___ Teilnehmer warten im ersten Stock.",
+        "options": ["die", "der", "Ø"],
+        "correctAnswer": "die",
+        "answerKind": "definite_article",
+        "grammarCase": "nominative",
+        "rule": "known_plural",
+        "hint1": {
+          "de": "Wurden die Teilnehmer schon genannt?",
+          "en": "Were the participants already mentioned?",
+          "ru": "Участники уже упоминались?"
+        },
+        "hint2": {
+          "de": "Wir wissen bereits, welche Teilnehmer gemeint sind.",
+          "en": "We already know which participants are meant.",
+          "ru": "Мы уже знаем, о каких именно участниках идёт речь."
+        },
+        "explanation": {
+          "de": "Es heißt: „Die Teilnehmer warten im ersten Stock.“ Die Teilnehmer wurden im ersten Satz bereits genannt und sind deshalb bestimmt.",
+          "en": "The correct sentence is: “Die Teilnehmer warten im ersten Stock.” The participants were already mentioned in the first sentence and are therefore definite.",
+          "ru": "Правильное предложение: «Die Teilnehmer warten im ersten Stock». Участники уже упоминались в первом предложении, поэтому используется определённый артикль."
+        }
+      },
+      {
+        "id": "fall3-training-09",
+        "target": "Mehl",
+        "prompt": "Für den Teig brauchen wir ___ Mehl.",
+        "options": ["das", "ein", "Ø"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "accusative",
+        "rule": "unspecified_substance",
+        "hint1": {
+          "de": "Geht es um eine bestimmte Packung Mehl?",
+          "en": "Are we talking about a particular package of flour?",
+          "ru": "Речь идёт о конкретной упаковке муки?"
+        },
+        "hint2": {
+          "de": "Stoffbezeichnungen stehen bei einer unbestimmten Menge häufig ohne Artikel.",
+          "en": "Names of substances often take no article when referring to an unspecified amount.",
+          "ru": "Названия веществ часто употребляются без артикля, если имеется в виду неопределённое количество."
+        },
+        "explanation": {
+          "de": "Es heißt: „Für den Teig brauchen wir Mehl.“ Gemeint ist eine unbestimmte Menge des Stoffes, deshalb steht kein Artikel.",
+          "en": "The correct sentence is: “Für den Teig brauchen wir Mehl.” An unspecified amount of the substance is meant, so no article is used.",
+          "ru": "Правильное предложение: «Für den Teig brauchen wir Mehl». Имеется в виду неопределённое количество вещества, поэтому артикль не используется."
+        }
+      },
+      {
+        "id": "fall3-training-10",
+        "target": "Öl",
+        "prompt": "Wo ist das Öl? Ich brauche ___ Öl für den Salat.",
+        "options": ["das", "ein", "Ø"],
+        "correctAnswer": "das",
+        "answerKind": "definite_article",
+        "grammarCase": "accusative",
+        "rule": "known_substance",
+        "hint1": {
+          "de": "Wurde das Öl bereits genannt?",
+          "en": "Was the oil already mentioned?",
+          "ru": "Масло уже упоминалось?"
+        },
+        "hint2": {
+          "de": "Beide Sätze beziehen sich auf dasselbe Öl.",
+          "en": "Both sentences refer to the same oil.",
+          "ru": "Оба предложения относятся к одному и тому же маслу."
+        },
+        "explanation": {
+          "de": "Es heißt: „Ich brauche das Öl für den Salat.“ Das Öl wurde bereits genannt und ist eindeutig bestimmt.",
+          "en": "The correct sentence is: “Ich brauche das Öl für den Salat.” The oil was already mentioned and is clearly identified.",
+          "ru": "Правильное предложение: «Ich brauche das Öl für den Salat». Масло уже упоминалось, и понятно, о каком именно масле идёт речь."
+        }
+      },
+      {
+        "id": "fall3-training-11",
+        "target": "Geduld",
+        "prompt": "Für diese Arbeit braucht man ___ Geduld.",
+        "options": ["die", "eine", "Ø"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "accusative",
+        "rule": "abstract_noun_general",
+        "hint1": {
+          "de": "Bezeichnet „Geduld“ hier eine allgemeine Eigenschaft?",
+          "en": "Does “Geduld” refer to a general quality here?",
+          "ru": "Обозначает ли «Geduld» здесь качество в общем смысле?"
+        },
+        "hint2": {
+          "de": "Abstrakte Begriffe stehen in allgemeiner Bedeutung häufig ohne Artikel.",
+          "en": "Abstract nouns often take no article when used in a general meaning.",
+          "ru": "Абстрактные понятия в общем значении часто употребляются без артикля."
+        },
+        "explanation": {
+          "de": "Es heißt: „Für diese Arbeit braucht man Geduld.“ „Geduld“ wird allgemein verwendet und steht deshalb ohne Artikel.",
+          "en": "The correct sentence is: “Für diese Arbeit braucht man Geduld.” “Geduld” is used in a general meaning and therefore takes no article.",
+          "ru": "Правильное предложение: «Für diese Arbeit braucht man Geduld». Слово «Geduld» употребляется в общем значении, поэтому артикль не нужен."
+        }
+      },
+      {
+        "id": "fall3-training-12",
+        "target": "Schlüssel",
+        "prompt": "Auf dem Schreibtisch liegt ___ Schlüssel.",
+        "options": ["ein", "der", "Ø"],
+        "correctAnswer": "ein",
+        "answerKind": "indefinite_article",
+        "grammarCase": "nominative",
+        "rule": "first_mention",
+        "hint1": {
+          "de": "Wurde der Schlüssel vorher schon genannt?",
+          "en": "Was the key already mentioned?",
+          "ru": "Ключ уже упоминался?"
+        },
+        "hint2": {
+          "de": "Der Schlüssel ist neu und wird zum ersten Mal erwähnt.",
+          "en": "The key is new information and is mentioned for the first time.",
+          "ru": "Ключ является новой информацией и упоминается впервые."
+        },
+        "explanation": {
+          "de": "Es heißt: „Auf dem Schreibtisch liegt ein Schlüssel.“ Der Schlüssel wird zum ersten Mal genannt und ist noch nicht näher bestimmt.",
+          "en": "The correct sentence is: “Auf dem Schreibtisch liegt ein Schlüssel.” The key is mentioned for the first time and has not been specifically identified.",
+          "ru": "Правильное предложение: «Auf dem Schreibtisch liegt ein Schlüssel». Ключ упоминается впервые и пока не определён точнее."
+        }
+      },
+      {
+        "id": "fall3-training-13",
+        "target": "Koffer",
+        "prompt": "Für die Reise brauche ich ___ Koffer.",
+        "options": ["einen", "den", "Ø"],
+        "correctAnswer": "einen",
+        "answerKind": "indefinite_article",
+        "grammarCase": "accusative",
+        "rule": "first_mention",
+        "hint1": {
+          "de": "Ist bereits bekannt, welchen Koffer die Person braucht?",
+          "en": "Do we already know which suitcase the person needs?",
+          "ru": "Мы уже знаем, какой именно чемодан нужен человеку?"
+        },
+        "hint2": {
+          "de": "„Brauchen“ verlangt den Akkusativ. „Koffer“ ist maskulin.",
+          "en": "“Brauchen” takes the accusative case. “Koffer” is masculine.",
+          "ru": "После «brauchen» используется винительный падеж. Слово «Koffer» мужского рода."
+        },
+        "explanation": {
+          "de": "Es heißt: „Für die Reise brauche ich einen Koffer.“ Ein bestimmter Koffer wurde noch nicht ausgewählt. Der unbestimmte Artikel steht im Akkusativ.",
+          "en": "The correct sentence is: “Für die Reise brauche ich einen Koffer.” No particular suitcase has been selected. The indefinite article is in the accusative case.",
+          "ru": "Правильное предложение: «Für die Reise brauche ich einen Koffer». Конкретный чемодан ещё не выбран. Неопределённый артикль стоит в винительном падеже."
+        }
+      },
+      {
+        "id": "fall3-training-14",
+        "target": "Zug",
+        "prompt": "Der Zug nach Köln steht schon am Gleis. Wir fahren mit ___ Zug.",
+        "options": ["dem", "einem", "Ø"],
+        "correctAnswer": "dem",
+        "answerKind": "definite_article",
+        "grammarCase": "dative",
+        "rule": "known_reference_after_mit",
+        "hint1": {
+          "de": "Wurde der Zug vorher schon genannt?",
+          "en": "Was the train already mentioned?",
+          "ru": "Поезд уже упоминался?"
+        },
+        "hint2": {
+          "de": "Nach „mit“ steht der Dativ. Der bereits bekannte Zug braucht den bestimmten Artikel.",
+          "en": "“Mit” takes the dative case. The already known train requires the definite article.",
+          "ru": "После «mit» используется дательный падеж. Для уже известного поезда нужен определённый артикль."
+        },
+        "explanation": {
+          "de": "Es heißt: „Wir fahren mit dem Zug.“ Der Zug wurde bereits genannt. Nach „mit“ steht der bestimmte Artikel im Dativ.",
+          "en": "The correct sentence is: “Wir fahren mit dem Zug.” The train was already mentioned. After “mit”, the definite article is in the dative case.",
+          "ru": "Правильное предложение: «Wir fahren mit dem Zug». Поезд уже упоминался. После «mit» определённый артикль стоит в дательном падеже."
+        }
+      },
+      {
+        "id": "fall3-training-15",
+        "target": "Anna",
+        "prompt": "Ich treffe mich heute mit ___ Anna.",
+        "options": ["der", "einer", "Ø"],
+        "correctAnswer": "Ø",
+        "answerKind": "zero_article",
+        "grammarCase": "dative",
+        "rule": "personal_name_standard_language",
+        "hint1": {
+          "de": "Ist „Anna“ ein Personenname?",
+          "en": "Is “Anna” a person’s name?",
+          "ru": "«Anna» — это имя человека?"
+        },
+        "hint2": {
+          "de": "Personennamen stehen in der Standardsprache normalerweise ohne Artikel.",
+          "en": "In standard German, personal names normally take no article.",
+          "ru": "В стандартном немецком языке имена людей обычно употребляются без артикля."
+        },
+        "explanation": {
+          "de": "Es heißt: „Ich treffe mich heute mit Anna.“ Vor einem Personennamen steht in der Standardsprache normalerweise kein Artikel.",
+          "en": "The correct sentence is: “Ich treffe mich heute mit Anna.” In standard German, personal names normally take no article.",
+          "ru": "Правильное предложение: «Ich treffe mich heute mit Anna». В стандартном немецком языке перед именами людей артикль обычно не используется."
+        }
+      }
+    ]
+  }
+}
